@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Main congklak</title>
+<meta name="claude:search" content="A playable Congklak (dakon) board game, a mancala game from Indonesia. Play against the computer at four levels, with a friend on one screen, or watch the computer play itself; choose the relay rule and a simultaneous opening. A red lacquered board with white cowrie shells on a marigold ground, in Indonesian and English.">
+<meta name="description" content="Main congklak di browser: lawan komputer, teman, atau tonton komputer bermain.">
+<meta property="og:title" content="Congklak">
+<meta property="og:description" content="A playable Congklak (mancala) board game from Indonesia.">
+<meta property="og:image" content="https://ariful-furqon.github.io/congklak-game/screenshot.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Shrikhand&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5b82e,#2b0a13);--ink:light-dark(#43101b,#ffe9bd);--deep:light-dark(#6d1424,#4a0f1c);--on:#ffefcf;--teal:light-dark(#08706e,#2fc0b8);--onteal:light-dark(#fff,#06302f);--panel:light-dark(#ffd36b,#40121f);--line:light-dark(#43101b40,#ffe9bd40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(30px,4vw,42px)}h3{margin:0;font-size:19px;font-weight:800}p{margin:0}
+.band{padding:clamp(20px,3vw,48px) max(4vw,16px)}.in{max-width:1180px;margin:auto}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-bottom:16px}
+header p{flex:1 1 240px}
+button,select{font:600 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;min-height:44px;border-radius:12px;border:2px solid var(--ink);background:transparent;padding:8px 14px;cursor:pointer}
+select{width:100%;background:var(--panel)}
+button:disabled{opacity:.4;cursor:default}
+button.main{background:var(--teal);border-color:var(--teal);color:var(--onteal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+/* status */
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;min-height:60px;margin-bottom:12px}
+#msg{flex:1 1 260px;font-size:20px;font-weight:800;line-height:1.3}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+/* board */
+#board{position:relative;display:grid;gap:clamp(5px,1vw,12px);grid-template-columns:1.45fr repeat(7,1fr) 1.45fr;grid-template-rows:auto auto auto;padding:clamp(14px,2.4vw,30px) clamp(16px,3.4vw,44px);border-radius:999px;background:linear-gradient(#b3202f,#7a1322);box-shadow:0 2px 0 #e8606a inset,0 -10px 0 #4d0a16 inset,0 14px 0 #00000030}
+#board::before{content:"";position:absolute;inset:clamp(6px,1vw,12px);border:2px solid #f5b82e;border-radius:999px;pointer-events:none}
+#carve{grid-column:2/9;grid-row:2;height:clamp(24px,3.4vw,40px);border-radius:8px;background:#f5b82e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='%237a1322'%3E%3Cellipse cx='10' cy='10' rx='5' ry='11' transform='rotate(45 10 10)'/%3E%3Cellipse cx='30' cy='10' rx='5' ry='11' transform='rotate(-45 30 10)'/%3E%3Cellipse cx='10' cy='30' rx='5' ry='11' transform='rotate(-45 10 30)'/%3E%3Cellipse cx='30' cy='30' rx='5' ry='11' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E") center/auto 100%}
+.pit{position:relative;display:grid;place-items:center;border:0;padding:0;margin:0;border-radius:50%;min-height:0;width:100%;aspect-ratio:1;background:radial-gradient(circle at 50% 65%,#6b1020,#3a0610 75%);box-shadow:0 5px 8px #1c0208 inset,0 -2px 0 #e0525e inset;color:#fff}
+.pit:disabled{opacity:1}
+.pit svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.pit b{position:absolute;z-index:2;background:#ffefcf;color:#43101b;border-radius:99px;min-width:28px;padding:1px 6px;font-size:15px;font-weight:800;line-height:1.4;text-align:center}
+.pit.n b{top:-9px}.pit.s b{bottom:-9px}
+.pit.can{cursor:pointer;outline:3px solid #ffd36b;outline-offset:1px}
+.pit.can:hover,.pit.can:focus-visible{outline:5px solid #fff}
+.pit.hint{outline:6px solid #35d0c6!important}
+.pit.at{box-shadow:0 0 0 4px #35d0c6,0 5px 8px #1c0208 inset}
+.pit.at1{box-shadow:0 0 0 4px #ffd36b,0 5px 8px #1c0208 inset}
+.hand{position:absolute;z-index:3;inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);background:#35d0c6;color:#06302f;font-size:17px;font-weight:800;border-radius:99px;min-width:34px;padding:3px 8px;text-align:center;line-height:1.4;pointer-events:none}
+.hand.p1{background:#ffd36b;color:#43101b}
+.gain{position:absolute;z-index:3;top:50%;left:50%;transform:translate(-50%,-50%);background:#43101be0;color:#fff;border-radius:8px;padding:1px 6px;font-size:14px;font-weight:800;white-space:nowrap}
+.store{aspect-ratio:auto;height:100%;grid-row:1/4;border-radius:999px}
+.pit.store b{inset:auto;top:50%;transform:translateY(-50%);font-size:clamp(20px,2.6vw,30px);padding:2px 10px}
+.side{display:flex;justify-content:space-between;gap:12px;font-weight:800;padding:8px 6%}
+.side i{font-style:normal;display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+/* settings */
+#set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:20px}
+#set label,.lab{font-weight:600;font-size:15px}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--teal)}
+#foot{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;margin-top:10px}
+/* rules */
+#how{background:var(--deep);color:var(--on)}
+#rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:32px 48px;margin-top:28px}
+#rules svg{width:100%;height:auto;display:block;margin-bottom:12px}
+#how>div>p{max-width:62ch;margin-top:12px}
+#made .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px 40px;margin-top:20px}
+@media(max-width:640px){
+#board{grid-template-columns:1fr 34px 1fr;grid-template-rows:84px repeat(7,auto) 84px;max-width:330px;margin:auto;border-radius:120px;padding:24px 26px;gap:8px 12px}
+#board::before{border-radius:112px}
+#carve{grid-column:2;grid-row:2/9;height:auto;background-size:34px}
+.pit{max-width:62px;justify-self:center}.store{grid-column:1/4;grid-row:auto;max-width:none;width:100%}
+.pit.n b{top:auto;right:-13px}.pit.s b{bottom:auto;left:-13px}.pit.store b{inset:auto;top:50%}
+.side{padding:8px 0}.side [data-t]{display:none}header p{order:3;flex-basis:100%}header h1{flex:1}}
+@media(prefers-reduced-motion:no-preference){.pit.hint{animation:p .7s 4 alternate}@keyframes p{to{outline-offset:7px}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sh" viewBox="-10 -7 20 14" overflow="visible"><ellipse cx="1" cy="1.8" rx="9.6" ry="6.8" fill="#1c0208" opacity=".45"/><path d="M-9.6 0C-9.4-5-4-7 1.5-6.8 7-6.4 9.8-3 9.6 0 9.8 3 7 6.4 1.5 6.8-4 7-9.4 5-9.6 0" fill="#fffaf0"/><path d="M-9.2 2C-4 5 5 5 9.3 2 8.6 4.8 5.6 6.6 1.5 6.8-4 7-8.4 5-9.2 2" fill="#ecd3ae"/><path d="M-7.4.3Q0-1.6 7.6.3 0 2.2-7.4.3" fill="#7a3b2c"/><path d="M-6 .3Q0-.9 6.4.3" stroke="#fffaf0" stroke-width="3.6" stroke-dasharray=".7 1.3" fill="none"/></symbol></svg>
+<section class="band"><div class="in">
+<header><h1>Congklak</h1><p data-t="lead"></p><button id="lang" type="button"></button></header>
+<div id="bar"><div id="msg" role="status" aria-live="polite"></div><div class="row"><button id="skip" type="button" data-t="skip"></button><button id="hint" type="button" data-t="hint"></button><button id="undo" type="button" data-t="undo"></button><button id="new" type="button" class="main" data-t="new"></button></div></div>
+<div class="side"><span><i style="background:#ffd36b;border:2px solid #43101b"></i><span id="n1"></span></span><span id="tally" style="font-weight:600"></span></div>
+<div id="board"><div id="carve"></div></div>
+<div class="side"><span><i style="background:var(--teal)"></i><span id="n0"></span></span><span data-t="keys" style="font-weight:600"></span></div>
+<div id="set"></div>
+<div id="foot"><label class="chk"><input type="checkbox" id="peek"><span data-t="peek"></span></label><label class="chk"><input type="checkbox" id="snd"><span data-t="snd"></span></label></div>
+</div></section>
+<section class="band" id="how"><div class="in"><h2 data-t="howH"></h2><p data-t="howP"></p><div id="rules"></div></div></section>
+<section class="band" id="made"><div class="in"><h2 data-t="madeH"></h2><div class="cols" id="cols"></div></div></section>
+<script>
+// Rules. Board: holes 0-6 and store 7 for player 0, holes 8-14 and store 15 for player 1; sowing goes up the index.
+const N=7,SZ=16,STORE=[7,15],TOTAL=98,CAP=200;
+const own=(i,p)=>p?i>7&&i<15:i<7;
+const legal=(b,p)=>{const o=p?8:0,r=[];for(let a=0;a<N;a++)if(b[o+a])r.push(a);return r};
+const start=()=>[7,7,7,7,7,7,7,0,7,7,7,7,7,7,7,0];
+// After the last seed of a lap: 'store', 'relay', 'capture' or 'end'.
+function landing(b,i,p,laps,ownRelay){
+  if(i===STORE[p])return'store';
+  if(b[i]>1&&laps<CAP&&(!ownRelay||own(i,p)))return'relay';
+  if(b[i]===1&&own(i,p)&&b[14-i])return'capture';
+  return'end';
+}
+function capture(b,i,p){const n=b[i]+b[14-i];b[STORE[p]]+=n;b[i]=b[14-i]=0;return n}
+const nextPos=(i,p)=>{i=(i+1)%SZ;return i===STORE[1-p]?(i+1)%SZ:i};
+// Plays a whole move at once; returns true for an extra move.
+function sow(b,p,a,ownRelay){
+  let i=(p?8:0)+a,s=b[i],laps=0;b[i]=0;
+  for(;;){
+    while(s){i=nextPos(i,p);b[i]++;s--}
+    const e=landing(b,i,p,++laps,ownRelay);
+    if(e==='relay'){s=b[i];b[i]=0;continue}
+    if(e==='capture')capture(b,i,p);
+    return e==='store';
+  }
+}
+// Next player who can move, or -1 at the end of the game.
+function turn(b,p,extra){const q=extra?p:1-p;return legal(b,q).length?q:legal(b,1-q).length?1-q:-1}
+
+// Alpha-beta search with iterative deepening; the score is the store lead of the player to move.
+let stopAt=0,nodes=0;const TIME={};
+function value(b,p){const d=b[STORE[p]]-b[STORE[1-p]];return b[STORE[p]]*2>TOTAL?d+1000:b[STORE[1-p]]*2>TOTAL?d-1000:d}
+function kids(b,p,o){return legal(b,p).map(a=>{const c=b.slice(),x=sow(c,p,a,o);return{a,c,q:turn(c,p,x),g:c[STORE[p]]+(x?3:0)}}).sort((x,y)=>y.g-x.g)}
+function search(b,p,d,al,be,o){
+  if((++nodes&255)===0&&performance.now()>stopAt)throw TIME;
+  if(!d||b[7]*2>TOTAL||b[15]*2>TOTAL)return value(b,p);
+  let best=-1e9;
+  for(const k of kids(b,p,o)){
+    const v=k.q<0?value(k.c,p):k.q===p?search(k.c,p,d-1,al,be,o):-search(k.c,1-p,d-1,-be,-al,o);
+    if(v>best)best=v;if(v>al)al=v;if(al>=be)break;
+  }
+  return best;
+}
+function best(b,p,depth,o,ms=700){
+  let ks=kids(b,p,o),pick=ks[0].a;stopAt=performance.now()+ms;
+  try{for(let d=1;d<=depth;d++){
+    let al=-1e9;const sc=[];
+    for(const k of ks){const v=k.q<0?value(k.c,p):k.q===p?search(k.c,p,d-1,al,1e9,o):-search(k.c,1-p,d-1,-1e9,-al,o);sc.push([v,k]);if(v>al)al=v}
+    sc.sort((x,y)=>y[0]-x[0]);ks=sc.map(x=>x[1]);pick=ks[0].a;
+  }}catch(e){if(e!==TIME)throw e}
+  return pick;
+}
+function think(b,p,level,o){
+  const l=legal(b,p);
+  if(level===0&&Math.random()<.6)return l[Math.random()*l.length|0];
+  return best(b,p,[1,1,4,10][level],o);
+}
+</script>
+<script>
+{
+const T={
+id:{lead:'Permainan biji dari Indonesia. Isi lumbungmu lebih banyak dari lawan.',skip:'Lewati animasi',hint:'Petunjuk',undo:'Urungkan',new:'Main baru',peek:'Tampilkan hasil tiap langkah',snd:'Suara',keys:'Pilih lubang atau tekan 1–7',
+howH:'Cara bermain',howP:'Setiap pemain punya tujuh lubang dan satu lumbung. Pilih satu lubang di sisimu, lalu biji disebar satu per satu berlawanan arah jarum jam. Lumbung lawan dilewati. Yang menentukan adalah tempat jatuhnya biji terakhir.',
+madeH:'Di balik papan',mode:'Lawan',level:'Tingkat',first:'Mulai duluan',open:'Pembukaan',relay:'Sambung sebar',speed:'Kecepatan',
+modes:['Komputer','Teman, satu layar','Komputer lawan komputer'],levels:['Santai','Biasa','Mahir','Jagoan'],firsts:['Aku','Komputer'],firsts2:['Pemain 1','Pemain 2'],opens:['Bergantian','Serentak (tradisional)'],relays:['Di semua lubang','Hanya di sisi sendiri'],speeds:['Pelan','Sedang','Cepat'],
+you:'Kamu',cpu:'Komputer',p:i=>'Pemain '+(i+1),c:i=>'Komputer '+(i+1),
+turnYou:'Giliranmu. Pilih satu lubang.',turn:n=>'Giliran '+n+'. Pilih satu lubang.',again:n=>n+' jalan lagi. Pilih satu lubang.',simPick:n=>n+': pilih lubang pembuka. Kedua pemain menyebar bersamaan.',simAgain:n=>n+' jalan lagi. Permainan menunggu pilihanmu.',thinking:n=>n+' sedang berpikir…',sowing:n=>n+' menyebar biji.',both:'Kedua pemain menyebar bersamaan.',cap:(n,k)=>n+' menembak dan mendapat '+k+' biji.',store:n=>'Biji terakhir masuk lumbung. '+n+' jalan lagi.',
+win:(n,a,b)=>n+' menang, '+a+' lawan '+b+'.',winYou:(a,b)=>'Kamu menang, '+a+' lawan '+b+'!',draw:'Seri, 49 lawan 49.',tally:(w,l,d)=>'Menang '+w+', kalah '+l+', seri '+d,hole:(n,i,k)=>`Lubang ${i} milik ${n}, ${k} biji`,store_:(n,k)=>`Lumbung ${n}, ${k} biji`,
+rules:[['Masuk lumbung: jalan lagi','Biji terakhir jatuh di lumbungmu, jadi kamu boleh memilih lubang lagi.'],['Lubang berisi: sambung sebar','Ambil semua biji di lubang itu dan lanjutkan menyebar. Satu langkah bisa mengelilingi papan berkali-kali.'],['Lubang kosong di sisimu: tembak','Biji terakhir dan semua biji di lubang seberangnya masuk ke lumbungmu, asal lubang seberang tidak kosong.'],['Lubang kosong di sisi lawan: selesai','Giliran pindah ke lawan. Permainan berakhir saat semua lubang kosong; lumbung terbanyak menang.']],you_:'sisimu',opp_:'sisi lawan',barn:'lumbung',
+cols:[['Aturan yang bisa dipilih','Pembukaan serentak mengikuti cara main tradisional: kedua pemain menyebar pada saat yang sama. Sambung sebar juga bisa dibatasi di sisi sendiri, supaya satu langkah lebih pendek.'],['Lawan yang berhitung','Komputer memakai pencarian alpha-beta. Tingkat Biasa melihat satu langkah, Mahir empat langkah, dan Jagoan sampai sepuluh langkah selama waktunya cukup.'],['Dibuat ringan','HTML, CSS, dan JavaScript tanpa pustaka. Papan, kerang, suara, dan lawannya berjalan langsung di browser.']]},
+en:{lead:'A seed-sowing game from Indonesia. Fill your store with more seeds than your opponent.',skip:'Skip animation',hint:'Hint',undo:'Undo',new:'New game',peek:'Show the result of each move',snd:'Sound',keys:'Choose a hole or press 1–7',
+howH:'How to play',howP:'Each player has seven holes and one store. Choose a hole on your side, and its seeds are sown one by one, counterclockwise. The opponent’s store is skipped. What matters is where the last seed lands.',
+madeH:'Behind the board',mode:'Opponent',level:'Level',first:'Goes first',open:'Opening',relay:'Relay sowing',speed:'Speed',
+modes:['Computer','A friend, one screen','Computer against computer'],levels:['Relaxed','Regular','Skilled','Champion'],firsts:['Me','Computer'],firsts2:['Player 1','Player 2'],opens:['Take turns','Simultaneous (traditional)'],relays:['From any hole','Own side only'],speeds:['Slow','Medium','Fast'],
+you:'You',cpu:'Computer',p:i=>'Player '+(i+1),c:i=>'Computer '+(i+1),
+turnYou:'Your turn. Choose a hole.',turn:n=>n+' to move. Choose a hole.',again:n=>'Extra move for '+n.replace('You','you')+'. Choose a hole.',simPick:n=>n+': choose an opening hole. Both players sow at the same time.',simAgain:n=>'Extra move for '+n.replace('You','you')+'. The game waits for your choice.',thinking:n=>n+' is thinking…',sowing:n=>n==='You'?'You are sowing.':n+' is sowing.',both:'Both players are sowing.',cap:(n,k)=>n+' captured '+k+' seeds.',store:n=>'Last seed in the store. Extra move for '+n.replace('You','you')+'.',
+win:(n,a,b)=>n+' wins, '+a+' to '+b+'.',winYou:(a,b)=>'You win, '+a+' to '+b+'!',draw:'A draw, 49 to 49.',tally:(w,l,d)=>'Won '+w+', lost '+l+', drawn '+d,hole:(n,i,k)=>`Hole ${i} of ${n}, ${k} seeds`,store_:(n,k)=>`Store of ${n}, ${k} seeds`,
+rules:[['In your store: extra move','The last seed lands in your store, so you choose another hole.'],['In a filled hole: relay sowing','Pick up every seed in that hole and keep sowing. One move can circle the board many times.'],['In an empty hole on your side: capture','The last seed and all seeds in the opposite hole go to your store, as long as the opposite hole is not empty.'],['In an empty hole on the other side: turn ends','Play passes to your opponent. The game ends when all holes are empty; the fuller store wins.']],you_:'your side',opp_:'other side',barn:'store',
+cols:[['Rules you can choose','The simultaneous opening follows traditional play: both players sow at the same time. Relay sowing can also be limited to your own side, which keeps moves shorter.'],['An opponent that calculates','The computer uses alpha-beta search. Regular looks one move ahead, Skilled four, and Champion up to ten while time allows.'],['Built light','HTML, CSS, and JavaScript with no libraries. The board, the shells, the sound, and the opponent all run in your browser.']]}};
+const $=i=>document.getElementById(i),KEY='congklak-1';
+let S={lang:'id',mode:0,level:1,first:0,open:0,relay:0,speed:1,peek:false,snd:true,w:0,l:0,d:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+let G,hist=[],hands=[null,null],waiting=null,run=0,skip=false,busy=false,hintAt=-1,msg=()=>'';
+const t=()=>T[S.lang],name=p=>S.mode===0?(p?t().cpu:t().you):S.mode===1?t().p(p):t().c(p),human=p=>S.mode===1||(S.mode===0&&p===0);
+const STOP={};
+
+// Board elements
+const pits=[];
+for(let i=0;i<SZ;i++){
+  const st=i===7||i===15,e=document.createElement(st?'div':'button'),p=i>7?1:0;
+  e.className='pit '+(p?'n':'s')+(st?' store':'');if(!st)e.type='button';else e.setAttribute('role','img');
+  e.innerHTML='<svg viewBox="0 0 100 '+(st?200:100)+'"></svg><b></b>';
+  if(!st)e.onclick=()=>choose(p,p?i-8:i);
+  $('board').append(e);pits.push(e);
+}
+const tall=matchMedia('(max-width:640px)');
+function place(){
+  pits.forEach((e,i)=>{const k=i<7?i:14-i;
+    if(tall.matches){e.style.gridRow=i===7?9:i===15?1:k+2;e.style.gridColumn=i===7||i===15?'1/4':i<7?1:3}
+    else{e.style.gridColumn=i===7?9:i===15?1:k+2;e.style.gridRow=i===7||i===15?'1/4':i<7?3:1}});
+  shown.fill(-1);
+}
+const shown=Array(SZ).fill(-1);
+// Shells in a hole: a spiral that starts a new layer when it is full
+function shells(i,n){
+  const st=i===7||i===15,per=st?26:10,w=st&&tall.matches?200:100,h=st&&!tall.matches?200:100;let s='';
+  for(let k=0;k<Math.min(n,st?98:42);k++){
+    const j=k%per,L=k/per|0,a=j*2.4+i*1.3+L*.8,r=Math.sqrt((j+.4)/per)*(st?.35:.32),z=st?24:33;
+    s+=`<use href="#sh" x="${-z/2}" y="${-z*.35}" width="${z}" height="${z*.7}" transform="translate(${(w*(.5+r*Math.cos(a))).toFixed(1)} ${(h*(.5+r*Math.sin(a))-L*3).toFixed(1)}) rotate(${(k*67+i*31)%180})"/>`;
+  }
+  const v=pits[i].firstChild;v.setAttribute('viewBox',`0 0 ${w} ${h}`);v.innerHTML=s;
+}
+function draw(){
+  const b=G.b;
+  pits.forEach((e,i)=>{
+    const p=i>7?1:0,st=i===7||i===15,a=p?i-8:i,can=!st&&!!waiting&&waiting.p===p&&b[i]>0;
+    if(shown[i]!==b[i]){shells(i,b[i]);shown[i]=b[i];e.children[1].textContent=b[i]}
+    e.classList.toggle('can',can);e.classList.toggle('hint',i===hintAt);
+    e.classList.toggle('at',hands[0]?.i===i);e.classList.toggle('at1',hands[1]?.i===i);
+    if(!st)e.disabled=!can;
+    e.setAttribute('aria-label',st?t().store_(name(p),b[i]):t().hole(name(p),a+1,b[i]));
+    e.querySelectorAll('.hand,.gain').forEach(x=>x.remove());
+    hands.forEach((h,q)=>{if(h&&h.i===i&&h.s)e.insertAdjacentHTML('beforeend',`<span class="hand p${q}">${h.s}</span>`)});
+    if(can&&S.peek){const c=b.slice(),x=sow(c,p,a,!!S.relay);e.insertAdjacentHTML('beforeend',`<span class="gain">+${c[STORE[p]]-b[STORE[p]]}${x?' ↻':''}</span>`)}
+  });
+  $('msg').textContent=msg();$('n0').textContent=name(0);$('n1').textContent=name(1);
+  $('tally').textContent=S.mode===0&&S.w+S.l+S.d?t().tally(S.w,S.l,S.d):'';
+  $('hint').disabled=!waiting;$('undo').disabled=S.mode===2||hist.length<(waiting&&!G.open?2:1);$('skip').disabled=!busy;
+}
+function say(f){msg=f;draw()}
+
+// Sound: a short knock for each seed
+let ac;
+function knock(f=520,v=.05){
+  if(!S.snd||skip)return;
+  try{ac??=new AudioContext();if(ac.state!=='running')return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type='triangle';o.frequency.setValueAtTime(f*(.92+Math.random()*.16),n);o.frequency.exponentialRampToValueAtTime(f*.5,n+.06);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0005,n+.09);o.connect(g).connect(ac.destination);o.start();o.stop(n+.1)}catch{}
+}
+addEventListener('pointerdown',()=>{try{ac??=new AudioContext();ac.resume()}catch{}});
+
+const wait=async(id,f=1)=>{if(!skip)await new Promise(r=>setTimeout(r,[260,110,35][S.speed]*f));if(id!==run)throw STOP};
+async function pick(p,id,text){
+  if(!human(p)){
+    say(()=>t().thinking(name(p)));await new Promise(r=>setTimeout(r,skip?0:350));if(id!==run)throw STOP;
+    return think(G.b,p,S.level,!!S.relay);
+  }
+  skip=false;busy=false;
+  const a=await new Promise(r=>{waiting={p,r};say(text)});
+  if(id!==run)throw STOP;
+  return a;
+}
+function choose(p,a){
+  if(!waiting||waiting.p!==p||!G.b[(p?8:0)+a])return;
+  const r=waiting.r;waiting=null;hintAt=-1;r(a);
+}
+function lift(p,a){const i=(p?8:0)+a;hands[p]={i,s:G.b[i],laps:0};G.b[i]=0}
+// Sows one seed; returns what happened to the last seed, or undefined while seeds remain.
+function drop(p){
+  const h=hands[p],b=G.b;h.i=nextPos(h.i,p);b[h.i]++;h.s--;knock(h.i===STORE[p]?760:480);
+  if(h.s)return;
+  const e=landing(b,h.i,p,++h.laps,!!S.relay);
+  if(e==='relay'){h.s=b[h.i];b[h.i]=0}
+  return e;
+}
+async function move(p,a,id){
+  busy=true;lift(p,a);say(()=>t().sowing(name(p)));await wait(id,2);
+  for(;;){
+    const e=drop(p);draw();await wait(id,e==='relay'?2.2:1);
+    if(!e||e==='relay')continue;
+    if(e==='capture'){const k=capture(G.b,hands[p].i,p);knock(300,.12);say(()=>t().cap(name(p),k));await wait(id,8)}
+    if(e==='store'){say(()=>t().store(name(p)));await wait(id,4)}
+    hands[p]=null;G.again=e==='store';G.p=turn(G.b,p,G.again);G.again=G.again&&G.p===p;break;
+  }
+}
+// Simultaneous opening: both first turns run together, one seed per time step.
+async function opening(id){
+  hist.push(snap());
+  const c=[];for(const p of[0,1])c.push(await pick(p,id,()=>t().simPick(name(p))));
+  c.forEach((a,p)=>lift(p,a));busy=true;say(()=>t().both);await wait(id,2);
+  const end=[0,0];let k=0;
+  while(!end[0]||!end[1]){
+    k++;
+    for(const p of Math.random()<.5?[0,1]:[1,0]){
+      if(end[p])continue;
+      const e=drop(p);
+      if(e==='store'){
+        hands[p].s=0;
+        if(!legal(G.b,p).length)end[p]=k;
+        else{const a=await pick(p,id,()=>t().simAgain(name(p)));lift(p,a);busy=true;say(()=>t().both)}
+      }else if(e==='capture'){capture(G.b,hands[p].i,p);knock(300,.12);end[p]=k}
+      else if(e==='end')end[p]=k;
+      if(end[p])hands[p]=null;
+    }
+    draw();await wait(id,1.2);
+  }
+  const q=end[0]===end[1]?+(Math.random()<.5):+(end[1]<end[0]);
+  G.p=legal(G.b,q).length?q:legal(G.b,1-q).length?1-q:-1;G.open=0;G.again=false;
+}
+const snap=()=>({b:G.b.slice(),p:G.p,open:G.open,again:G.again,over:false});
+async function loop(){
+  const id=++run;waiting=null;hands=[null,null];hintAt=-1;skip=false;busy=false;
+  try{
+    if(G.open)await opening(id);
+    while(G.p>=0){
+      const p=G.p,ag=G.again;
+      if(human(p))hist.push(snap());
+      const a=await pick(p,id,()=>ag?t().again(name(p)):S.mode===0?t().turnYou:t().turn(name(p)));
+      await move(p,a,id);
+    }
+    const[x,y]=[G.b[7],G.b[15]];busy=false;skip=false;
+    if(!G.over&&S.mode===0){S[x>y?'w':x<y?'l':'d']++;save()}
+    G.over=true;
+    say(()=>x===y?t().draw:x>y&&S.mode===0?t().winYou(x,y):t().win(name(x>y?0:1),Math.max(x,y),Math.min(x,y)));
+  }catch(e){if(e!==STOP)throw e}
+}
+function fresh(){G={b:start(),p:S.open?0:S.first,open:S.open,again:false,over:false};hist=[];loop()}
+$('new').onclick=fresh;
+$('skip').onclick=()=>{skip=true};
+$('undo').onclick=()=>{
+  if(waiting&&!G.open)hist.pop();
+  const s=hist.pop();if(!s)return;
+  if(G.over&&S.mode===0){S[G.b[7]>G.b[15]?'w':G.b[7]<G.b[15]?'l':'d']--;save()}
+  G={...s,b:s.b.slice()};loop();
+};
+$('hint').onclick=()=>{if(waiting){const p=waiting.p;hintAt=(p?8:0)+best(G.b,p,8,!!S.relay,400);draw()}};
+addEventListener('keydown',e=>{if(/^[1-7]$/.test(e.key)&&waiting&&!/SELECT|INPUT/.test(e.target.tagName)&&!e.ctrlKey&&!e.metaKey&&!e.altKey)choose(waiting.p,e.key-1)});
+
+// Settings: those that change the game start a new one
+const SET=[['mode','modes',1],['level','levels',0],['open','opens',1],['first','firsts',1],['relay','relays',1],['speed','speeds',0]];
+function text(){
+  document.documentElement.lang=S.lang;
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t()[e.dataset.t]});
+  $('lang').textContent=S.lang==='id'?'English':'Bahasa Indonesia';
+  $('set').innerHTML=SET.map(([k,o])=>`<label>${t()[k]}<select id="s-${k}"${k==='level'&&S.mode===1||k==='first'&&S.open?' disabled':''}>${(k==='first'&&S.mode?t().firsts2:t()[o]).map((x,i)=>`<option value="${i}"${S[k]===i?' selected':''}>${x}</option>`).join('')}</select></label>`).join('');
+  SET.forEach(([k,,re])=>{$('s-'+k).onchange=e=>{S[k]=+e.target.value;save();text();if(re)fresh();else draw();$('s-'+k).focus()}});
+  $('rules').innerHTML=t().rules.map((r,i)=>`<div>${demo(i)}<h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('');
+  $('cols').innerHTML=t().cols.map(c=>`<div><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
+}
+// Rule pictures: [top row, bottom row, store, chosen hole, landing hole (0-3 bottom, 4 store, 5-8 top from the right)]
+const D=[[[2,3,1,4],[5,1,2,2],6,2,4],[[2,3,4,2],[1,4,3,2],5,1,5],[[2,3,6,1],[2,1,0,3],4,0,2],[[3,0,2,4],[1,2,5,4],4,3,7]];
+function demo(k){
+  const[a,b,s,from,to]=D[k],x=i=>50+i*76,P=i=>i<4?[x(i),130]:i===4?[366,86]:[x(8-i),42];
+  const pit=(cx,cy,n,seed,r=30)=>{let o=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#3a0610"/>`;for(let j=0;j<n;j++){const g=j*2.4+seed,q=Math.sqrt((j+.4)/8)*18;o+=`<use href="#sh" x="-10" y="-7" width="20" height="14" transform="translate(${cx+q*Math.cos(g)} ${cy+q*Math.sin(g)}) rotate(${j*67+seed*40})"/>`}return o};
+  const[tx,ty]=P(to),[fx,fy]=P(from);let path=`M${fx} ${fy+34}`;
+  if(to<4)path+=`Q${(fx+tx)/2} ${fy+66} ${tx} ${ty+38}`;
+  else if(to===4)path+=`Q${(fx+tx)/2} ${fy+70} ${tx} ${ty+54}`;
+  else path+=`C${fx+50} 206 436 214 436 86S${tx+80} -24 ${tx} ${ty-39}`;
+  let o=`<svg viewBox="0 -26 446 226" role="img" aria-label="${t().rules[k][0]}"><defs><marker id="m${k}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5fe0d8"/></marker></defs><rect x="6" y="2" width="400" height="168" rx="46" fill="#b3202f"/><rect x="12" y="8" width="388" height="156" rx="40" fill="none" stroke="#f5b82e" stroke-width="2"/>`;
+  a.forEach((n,i)=>o+=pit(x(i),42,n,i));b.forEach((n,i)=>o+=pit(x(i),130,n,i+2));
+  o+=`<rect x="338" y="40" width="54" height="92" rx="27" fill="#3a0610"/>`+pit(365,86,s,1,0);
+  o+=`<circle cx="${fx}" cy="${fy}" r="32" fill="none" stroke="#ffd36b" stroke-width="4"/>`;
+  o+=to===4?`<rect x="336" y="38" width="58" height="96" rx="29" fill="none" stroke="#5fe0d8" stroke-width="5"/>`:`<circle cx="${tx}" cy="${ty}" r="32" fill="none" stroke="#5fe0d8" stroke-width="5"/>`;
+  if(k===2)o+=`<circle cx="${tx}" cy="42" r="32" fill="none" stroke="#5fe0d8" stroke-width="5" stroke-dasharray="9 6"/>`;
+  return o+`<path d="${path}" fill="none" stroke="#5fe0d8" stroke-width="5" stroke-linecap="round" marker-end="url(#m${k})"/></svg>`;
+}
+$('lang').onclick=()=>{S.lang=S.lang==='id'?'en':'id';save();text();draw()};
+for(const k of['peek','snd']){$(k).checked=S[k];$(k).onchange=e=>{S[k]=e.target.checked;save();draw()}}
+place();text();tall.addEventListener('change',()=>{place();draw()});
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>{const s=hist[hist.length-1];return G.over?null:{g:s||null}});
+const boot=d=>{if(d?.g?.b?.length===SZ){G={...d.g,b:d.g.b.slice()};hist=[];loop()}else fresh()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
