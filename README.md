@@ -12,7 +12,8 @@ A playable version of Congklak (dakon), a traditional mancala game from Indonesi
 - Take turns from the start, or start together as in traditional play
 - Relay sowing from any hole, or on your own side only
 - Hints, undo, and move previews that get scarcer at higher levels
-- Animated sowing and full-screen mode
+- Main menu for the mode, level, and rules; a paused game can be continued
+- Animated sowing, win and lose scenes, and full-screen mode
 - Phone layout that fits the whole game on one screen, light and dark theme
 
 ## How it works
@@ -23,4 +24,4 @@ To run it locally, open `index.html` in a browser.
 
 ## License
 
-[MIT](LICENSE)
+[PolyForm Noncommercial 1.0.0](LICENSE). You may use, change, and share this game for any noncommercial purpose, including teaching and research. For commercial use, please ask for permission first.
