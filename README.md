@@ -12,7 +12,8 @@ A playable version of Congklak (dakon), a traditional mancala game from Indonesi
 - Take turns from the start, or start together as in traditional play
 - Relay sowing from any hole, or on your own side only
 - Hints, undo, and move previews that get scarcer at higher levels
-- Main menu for the mode, level, and rules; a paused game can be continued
+- Animated step-by-step guide to the rules
+- Main menu for the mode, level, and rules; a paused game can be continued, even after a reload
 - Animated sowing, win and lose scenes, and full-screen mode
 - Phone layout that fits the whole game on one screen, light and dark theme
 
