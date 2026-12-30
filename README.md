@@ -19,3 +19,7 @@ A playable version of Congklak (dakon), a traditional mancala game from Indonesi
 Everything is in `index.html`: plain HTML, CSS, and JavaScript, with no libraries and no build step. The computer player uses alpha-beta search with iterative deepening, up to ten moves ahead at the highest level.
 
 To run it locally, open `index.html` in a browser.
+
+## License
+
+[MIT](LICENSE)
