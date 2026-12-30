@@ -9,9 +9,9 @@ A playable version of Congklak (dakon), a traditional mancala game from Indonesi
 ## Features
 
 - Play against the computer at four levels, with a friend on one screen, or watch the computer play itself
-- Turn-by-turn or simultaneous (traditional) opening
+- Take turns from the start, or start together as in traditional play
 - Relay sowing from any hole, or on your own side only
-- Hints, undo, move previews, and adjustable animation speed
+- Animated sowing, hints, undo, move previews, and full-screen mode
 - Upright board on phones, light and dark theme
 
 ## How it works

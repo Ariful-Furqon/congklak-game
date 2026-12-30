@@ -43,47 +43,58 @@ button.main{background:var(--teal);border-color:var(--teal);color:var(--onteal)}
 .pit.hint{outline:6px solid #35d0c6!important}
 .pit.at{box-shadow:0 0 0 4px #35d0c6,0 5px 8px #1c0208 inset}
 .pit.at1{box-shadow:0 0 0 4px #ffd36b,0 5px 8px #1c0208 inset}
-.hand{position:absolute;z-index:3;inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);background:#35d0c6;color:#06302f;font-size:17px;font-weight:800;border-radius:99px;min-width:34px;padding:3px 8px;text-align:center;line-height:1.4;pointer-events:none}
-.hand.p1{background:#ffd36b;color:#43101b}
+.hand{position:absolute;z-index:5;left:0;top:0;width:64px;height:52px;margin:-26px 0 0 -32px;pointer-events:none;transition:transform var(--d,0s) ease-in-out;filter:drop-shadow(0 9px 4px #1c020888)}
+.hand[hidden]{display:none}.hand svg{width:100%;height:100%;overflow:visible;display:block}
+.hand span{position:absolute;left:50%;top:-12px;transform:translateX(-50%);background:#35d0c6;color:#06302f;font-size:16px;font-weight:800;border-radius:99px;min-width:32px;padding:1px 8px;text-align:center;line-height:1.4}
+.hand.p1 span{background:#ffd36b;color:#43101b}
+.fly{position:absolute;z-index:4;left:0;top:0;pointer-events:none;transition:transform .5s cubic-bezier(.5,0,.3,1)}
+.fly svg{width:100%;height:100%;overflow:visible;display:block}
+.turn{border-radius:99px;padding:3px 12px 3px 8px;margin-left:-8px}.turn.on{background:var(--ink);color:var(--bg)}
 .gain{position:absolute;z-index:3;top:50%;left:50%;transform:translate(-50%,-50%);background:#43101be0;color:#fff;border-radius:8px;padding:1px 6px;font-size:14px;font-weight:800;white-space:nowrap}
 .store{aspect-ratio:auto;height:100%;grid-row:1/4;border-radius:999px}
 .pit.store b{inset:auto;top:50%;transform:translateY(-50%);font-size:clamp(20px,2.6vw,30px);padding:2px 10px}
 .side{display:flex;justify-content:space-between;gap:12px;font-weight:800;padding:8px 6%}
 .side i{font-style:normal;display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}
 /* settings */
-#set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:20px}
+#set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:10px}
 #set label,.lab{font-weight:600;font-size:15px}
 .chk{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--teal)}
-#foot{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;margin-top:10px}
+#foot{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;margin-top:4px}
 /* rules */
-#how{background:var(--deep);color:var(--on)}
+main{min-height:100dvh;display:grid;align-items:center;padding-block:16px}
+main>.in{width:min(100%,max(700px,(100dvh - 400px)*3.55));max-width:none}
+#how{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0 max(4vw,16px) 48px;background:var(--deep);color:var(--on);overflow-y:auto;opacity:0;transition:opacity .45s ease,display .45s allow-discrete,overlay .45s allow-discrete}
+#how[open]{opacity:1}@starting-style{#how[open]{opacity:0}}
+#how::backdrop{background:none}
+.top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0 14px;background:var(--deep)}
+#how h2.fade{margin-top:52px}
 #rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:32px 48px;margin-top:28px}
 #rules svg{width:100%;height:auto;display:block;margin-bottom:12px}
 #how>div>p{max-width:62ch;margin-top:12px}
-#made .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px 40px;margin-top:20px}
+#how .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px 40px;margin-top:20px}
 @media(max-width:640px){
 #board{grid-template-columns:1fr 34px 1fr;grid-template-rows:84px repeat(7,auto) 84px;max-width:330px;margin:auto;border-radius:120px;padding:24px 26px;gap:8px 12px}
 #board::before{border-radius:112px}
 #carve{grid-column:2;grid-row:2/9;height:auto;background-size:34px}
 .pit{max-width:62px;justify-self:center}.store{grid-column:1/4;grid-row:auto;max-width:none;width:100%}
 .pit.n b{top:auto;right:-13px}.pit.s b{bottom:auto;left:-13px}.pit.store b{inset:auto;top:50%}
-.side{padding:8px 0}.side [data-t]{display:none}header p{order:3;flex-basis:100%}header h1{flex:1}}
-@media(prefers-reduced-motion:no-preference){.pit.hint{animation:p .7s 4 alternate}@keyframes p{to{outline-offset:7px}}}
+.side{padding:8px 0}.side [data-t]{display:none}main{align-items:start}main>.in{width:100%}header p{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.hand,.fly,#how{transition:none}}
+@media(prefers-reduced-motion:no-preference){#how[open] #rules>div,#how[open] .fade,#how[open] .cols{animation:up .6s ease-out backwards}#how[open] #rules>div:nth-child(1){animation-delay:.12s}#how[open] #rules>div:nth-child(2){animation-delay:.22s}#how[open] #rules>div:nth-child(3){animation-delay:.32s}#how[open] #rules>div:nth-child(4){animation-delay:.42s}#how[open] .fade,#how[open] .cols{animation-delay:.5s}@keyframes up{from{opacity:0;transform:translateY(22px)}}.pop{transform-box:fill-box;transform-origin:center;animation:pop .2s ease-out}@keyframes pop{from{transform:translateY(-16px) scale(1.35)}}.grab{animation:grab .25s ease-out}@keyframes grab{from{transform:scale(.55)}}.pit.hint{animation:p .7s 4 alternate}@keyframes p{to{outline-offset:7px}}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sh" viewBox="-10 -7 20 14" overflow="visible"><ellipse cx="1" cy="1.8" rx="9.6" ry="6.8" fill="#1c0208" opacity=".45"/><path d="M-9.6 0C-9.4-5-4-7 1.5-6.8 7-6.4 9.8-3 9.6 0 9.8 3 7 6.4 1.5 6.8-4 7-9.4 5-9.6 0" fill="#fffaf0"/><path d="M-9.2 2C-4 5 5 5 9.3 2 8.6 4.8 5.6 6.6 1.5 6.8-4 7-8.4 5-9.2 2" fill="#ecd3ae"/><path d="M-7.4.3Q0-1.6 7.6.3 0 2.2-7.4.3" fill="#7a3b2c"/><path d="M-6 .3Q0-.9 6.4.3" stroke="#fffaf0" stroke-width="3.6" stroke-dasharray=".7 1.3" fill="none"/></symbol></svg>
-<section class="band"><div class="in">
-<header><h1>Congklak</h1><p data-t="lead"></p><button id="lang" type="button"></button></header>
+<main class="band"><div class="in">
+<header><h1>Congklak</h1><p data-t="lead"></p><div class="row"><button id="rulesBtn" type="button" data-t="howH"></button><button id="full" type="button"></button><button id="lang" type="button"></button></div></header>
 <div id="bar"><div id="msg" role="status" aria-live="polite"></div><div class="row"><button id="skip" type="button" data-t="skip"></button><button id="hint" type="button" data-t="hint"></button><button id="undo" type="button" data-t="undo"></button><button id="new" type="button" class="main" data-t="new"></button></div></div>
-<div class="side"><span><i style="background:#ffd36b;border:2px solid #43101b"></i><span id="n1"></span></span><span id="tally" style="font-weight:600"></span></div>
+<div class="side"><span class="turn" id="t1"><i style="background:#ffd36b;border:2px solid #43101b"></i><span id="n1"></span></span><span id="tally" style="font-weight:600"></span></div>
 <div id="board"><div id="carve"></div></div>
-<div class="side"><span><i style="background:var(--teal)"></i><span id="n0"></span></span><span data-t="keys" style="font-weight:600"></span></div>
+<div class="side"><span class="turn" id="t0"><i style="background:#35d0c6;border:2px solid #43101b"></i><span id="n0"></span></span><span data-t="keys" style="font-weight:600"></span></div>
 <div id="set"></div>
 <div id="foot"><label class="chk"><input type="checkbox" id="peek"><span data-t="peek"></span></label><label class="chk"><input type="checkbox" id="snd"><span data-t="snd"></span></label></div>
-</div></section>
-<section class="band" id="how"><div class="in"><h2 data-t="howH"></h2><p data-t="howP"></p><div id="rules"></div></div></section>
-<section class="band" id="made"><div class="in"><h2 data-t="madeH"></h2><div class="cols" id="cols"></div></div></section>
+</div></main>
+<dialog id="how" aria-labelledby="howT"><div class="in"><div class="top"><h2 id="howT" data-t="howH"></h2><button id="close" type="button" data-t="close"></button></div><p data-t="howP"></p><div id="rules"></div><h2 class="fade" data-t="madeH"></h2><div class="cols" id="cols"></div></div></dialog>
 <script>
 // Rules. Board: holes 0-6 and store 7 for player 0, holes 8-14 and store 15 for player 1; sowing goes up the index.
 const N=7,SZ=16,STORE=[7,15],TOTAL=98,CAP=200;
@@ -145,24 +156,24 @@ function think(b,p,level,o){
 <script>
 {
 const T={
-id:{lead:'Permainan biji dari Indonesia. Isi lumbungmu lebih banyak dari lawan.',skip:'Lewati animasi',hint:'Petunjuk',undo:'Urungkan',new:'Main baru',peek:'Tampilkan hasil tiap langkah',snd:'Suara',keys:'Pilih lubang atau tekan 1–7',
-howH:'Cara bermain',howP:'Setiap pemain punya tujuh lubang dan satu lumbung. Pilih satu lubang di sisimu, lalu biji disebar satu per satu berlawanan arah jarum jam. Lumbung lawan dilewati. Yang menentukan adalah tempat jatuhnya biji terakhir.',
-madeH:'Di balik papan',mode:'Lawan',level:'Tingkat',first:'Mulai duluan',open:'Pembukaan',relay:'Sambung sebar',speed:'Kecepatan',
-modes:['Komputer','Teman, satu layar','Komputer lawan komputer'],levels:['Santai','Biasa','Mahir','Jagoan'],firsts:['Aku','Komputer'],firsts2:['Pemain 1','Pemain 2'],opens:['Bergantian','Serentak (tradisional)'],relays:['Di semua lubang','Hanya di sisi sendiri'],speeds:['Pelan','Sedang','Cepat'],
+id:{lead:'Permainan tradisional Indonesia. Kumpulkan biji lebih banyak dari lawanmu.',skip:'Lewati animasi',hint:'Saran langkah',undo:'Urungkan',new:'Permainan baru',peek:'Tampilkan perolehan tiap lubang',snd:'Suara',keys:'Pilih lubang atau tekan 1–7',
+howH:'Cara bermain',close:'Tutup',full:['Layar penuh','Keluar layar penuh'],howP:'Setiap pemain punya tujuh lubang dan satu lumbung. Pilih satu lubang di sisimu, lalu sebarkan bijinya satu per satu berlawanan arah jarum jam. Lumbung lawan dilewati. Kelanjutannya tergantung di mana biji terakhir jatuh.',
+madeH:'Tentang game ini',mode:'Lawan',level:'Tingkat kesulitan',first:'Giliran pertama',open:'Cara mulai',relay:'Lanjut menyebar',speed:'Kecepatan animasi',
+modes:['Komputer','Teman (satu layar)','Tonton komputer'],levels:['Mudah','Sedang','Sulit','Jagoan'],firsts:['Kamu','Komputer'],firsts2:['Pemain 1','Pemain 2'],opens:['Bergantian','Bersamaan (tradisional)'],relays:['Di semua lubang','Di sisi sendiri saja'],speeds:['Lambat','Sedang','Cepat'],
 you:'Kamu',cpu:'Komputer',p:i=>'Pemain '+(i+1),c:i=>'Komputer '+(i+1),
-turnYou:'Giliranmu. Pilih satu lubang.',turn:n=>'Giliran '+n+'. Pilih satu lubang.',again:n=>n+' jalan lagi. Pilih satu lubang.',simPick:n=>n+': pilih lubang pembuka. Kedua pemain menyebar bersamaan.',simAgain:n=>n+' jalan lagi. Permainan menunggu pilihanmu.',thinking:n=>n+' sedang berpikir…',sowing:n=>n+' menyebar biji.',both:'Kedua pemain menyebar bersamaan.',cap:(n,k)=>n+' menembak dan mendapat '+k+' biji.',store:n=>'Biji terakhir masuk lumbung. '+n+' jalan lagi.',
-win:(n,a,b)=>n+' menang, '+a+' lawan '+b+'.',winYou:(a,b)=>'Kamu menang, '+a+' lawan '+b+'!',draw:'Seri, 49 lawan 49.',tally:(w,l,d)=>'Menang '+w+', kalah '+l+', seri '+d,hole:(n,i,k)=>`Lubang ${i} milik ${n}, ${k} biji`,store_:(n,k)=>`Lumbung ${n}, ${k} biji`,
-rules:[['Masuk lumbung: jalan lagi','Biji terakhir jatuh di lumbungmu, jadi kamu boleh memilih lubang lagi.'],['Lubang berisi: sambung sebar','Ambil semua biji di lubang itu dan lanjutkan menyebar. Satu langkah bisa mengelilingi papan berkali-kali.'],['Lubang kosong di sisimu: tembak','Biji terakhir dan semua biji di lubang seberangnya masuk ke lumbungmu, asal lubang seberang tidak kosong.'],['Lubang kosong di sisi lawan: selesai','Giliran pindah ke lawan. Permainan berakhir saat semua lubang kosong; lumbung terbanyak menang.']],you_:'sisimu',opp_:'sisi lawan',barn:'lumbung',
-cols:[['Aturan yang bisa dipilih','Pembukaan serentak mengikuti cara main tradisional: kedua pemain menyebar pada saat yang sama. Sambung sebar juga bisa dibatasi di sisi sendiri, supaya satu langkah lebih pendek.'],['Lawan yang berhitung','Komputer memakai pencarian alpha-beta. Tingkat Biasa melihat satu langkah, Mahir empat langkah, dan Jagoan sampai sepuluh langkah selama waktunya cukup.'],['Dibuat ringan','HTML, CSS, dan JavaScript tanpa pustaka. Papan, kerang, suara, dan lawannya berjalan langsung di browser.']]},
-en:{lead:'A seed-sowing game from Indonesia. Fill your store with more seeds than your opponent.',skip:'Skip animation',hint:'Hint',undo:'Undo',new:'New game',peek:'Show the result of each move',snd:'Sound',keys:'Choose a hole or press 1–7',
-howH:'How to play',howP:'Each player has seven holes and one store. Choose a hole on your side, and its seeds are sown one by one, counterclockwise. The opponent’s store is skipped. What matters is where the last seed lands.',
-madeH:'Behind the board',mode:'Opponent',level:'Level',first:'Goes first',open:'Opening',relay:'Relay sowing',speed:'Speed',
-modes:['Computer','A friend, one screen','Computer against computer'],levels:['Relaxed','Regular','Skilled','Champion'],firsts:['Me','Computer'],firsts2:['Player 1','Player 2'],opens:['Take turns','Simultaneous (traditional)'],relays:['From any hole','Own side only'],speeds:['Slow','Medium','Fast'],
+turnYou:'Giliranmu. Pilih satu lubang.',turn:n=>'Giliran '+n+'. Pilih satu lubang.',again:n=>n+' jalan lagi. Pilih satu lubang.',simPick:n=>n+', pilih lubang pertama. Kedua pemain akan menyebar bersamaan.',simAgain:n=>n+' jalan lagi. Pilih lubang berikutnya.',thinking:n=>n+' sedang berpikir…',sowing:n=>n+' sedang menyebar biji.',both:'Kedua pemain sedang menyebar biji.',cap:(n,k)=>n+' menembak dan mendapat '+k+' biji.',store:n=>'Biji terakhir masuk lumbung. '+n+' jalan lagi.',
+win:(n,a,b)=>n+' menang '+a+'–'+b+'.',winYou:(a,b)=>'Kamu menang '+a+'–'+b+'!',draw:'Seri 49–49.',tally:(w,l,d)=>'Menang '+w+', kalah '+l+', seri '+d,hole:(n,i,k)=>`Lubang ${i} ${n==='Kamu'?'milikmu':'milik '+n}, ${k} biji`,store_:(n,k)=>`Lumbung ${n==='Kamu'?'milikmu':'milik '+n}, ${k} biji`,
+rules:[['Di lumbungmu: jalan lagi','Kamu boleh memilih satu lubang lagi.'],['Di lubang yang ada isinya: lanjut menyebar','Ambil semua biji di lubang itu, lalu teruskan menyebar. Sekali jalan, kamu bisa mengelilingi papan berkali-kali.'],['Di lubang kosong di sisimu: tembak','Biji terakhirmu dan semua biji di lubang seberangnya masuk ke lumbungmu. Kalau lubang seberangnya kosong, giliranmu selesai.'],['Di lubang kosong di sisi lawan: giliran selesai','Sekarang giliran lawan. Permainan berakhir saat semua lubang kosong, dan yang bijinya paling banyak menang.']],
+cols:[['Pilihan aturan','Dalam congklak tradisional, kedua pemain mulai bersamaan. Kamu bisa memilih cara itu atau bermain bergantian sejak awal. Lanjut menyebar juga bisa dibatasi di sisi sendiri supaya giliran tidak terlalu panjang.'],['Cara komputer bermain','Komputer menghitung langkah ke depan dengan pencarian alpha-beta: satu langkah di tingkat Sedang, empat di tingkat Sulit, dan sampai sepuluh di tingkat Jagoan. Di tingkat Mudah, komputer sering memilih secara acak.'],['Langsung main','Game ini dibuat dengan HTML, CSS, dan JavaScript tanpa library tambahan. Semuanya berjalan di browser, jadi tidak perlu memasang apa pun.']]},
+en:{lead:'A traditional game from Indonesia. Collect more seeds than your opponent.',skip:'Skip animation',hint:'Hint',undo:'Undo',new:'New game',peek:'Show what each hole earns',snd:'Sound',keys:'Choose a hole or press 1–7',
+howH:'How to play',close:'Close',full:['Full screen','Exit full screen'],howP:'Each player has seven holes and one store. Choose a hole on your side and sow its seeds one by one, counterclockwise, skipping your opponent’s store. What happens next depends on where the last seed lands.',
+madeH:'About this game',mode:'Opponent',level:'Difficulty',first:'First turn',open:'Start',relay:'Relay sowing',speed:'Animation speed',
+modes:['Computer','Friend (same screen)','Watch the computer'],levels:['Easy','Medium','Hard','Expert'],firsts:['You','Computer'],firsts2:['Player 1','Player 2'],opens:['Take turns','Together (traditional)'],relays:['From any hole','Own side only'],speeds:['Slow','Medium','Fast'],
 you:'You',cpu:'Computer',p:i=>'Player '+(i+1),c:i=>'Computer '+(i+1),
-turnYou:'Your turn. Choose a hole.',turn:n=>n+' to move. Choose a hole.',again:n=>'Extra move for '+n.replace('You','you')+'. Choose a hole.',simPick:n=>n+': choose an opening hole. Both players sow at the same time.',simAgain:n=>'Extra move for '+n.replace('You','you')+'. The game waits for your choice.',thinking:n=>n+' is thinking…',sowing:n=>n==='You'?'You are sowing.':n+' is sowing.',both:'Both players are sowing.',cap:(n,k)=>n+' captured '+k+' seeds.',store:n=>'Last seed in the store. Extra move for '+n.replace('You','you')+'.',
-win:(n,a,b)=>n+' wins, '+a+' to '+b+'.',winYou:(a,b)=>'You win, '+a+' to '+b+'!',draw:'A draw, 49 to 49.',tally:(w,l,d)=>'Won '+w+', lost '+l+', drawn '+d,hole:(n,i,k)=>`Hole ${i} of ${n}, ${k} seeds`,store_:(n,k)=>`Store of ${n}, ${k} seeds`,
-rules:[['In your store: extra move','The last seed lands in your store, so you choose another hole.'],['In a filled hole: relay sowing','Pick up every seed in that hole and keep sowing. One move can circle the board many times.'],['In an empty hole on your side: capture','The last seed and all seeds in the opposite hole go to your store, as long as the opposite hole is not empty.'],['In an empty hole on the other side: turn ends','Play passes to your opponent. The game ends when all holes are empty; the fuller store wins.']],you_:'your side',opp_:'other side',barn:'store',
-cols:[['Rules you can choose','The simultaneous opening follows traditional play: both players sow at the same time. Relay sowing can also be limited to your own side, which keeps moves shorter.'],['An opponent that calculates','The computer uses alpha-beta search. Regular looks one move ahead, Skilled four, and Champion up to ten while time allows.'],['Built light','HTML, CSS, and JavaScript with no libraries. The board, the shells, the sound, and the opponent all run in your browser.']]}};
+turnYou:'Your turn. Choose a hole.',turn:n=>n+'’s turn. Choose a hole.',again:n=>'Extra move for '+n.replace('You','you')+'. Choose a hole.',simPick:n=>n+', choose your first hole. Both players will sow at the same time.',simAgain:n=>'Extra move for '+n.replace('You','you')+'. Choose the next hole.',thinking:n=>n+' is thinking…',sowing:n=>n==='You'?'You are sowing.':n+' is sowing.',both:'Both players are sowing.',cap:(n,k)=>n+' captured '+k+' seeds.',store:n=>'Last seed in the store. Extra move for '+n.replace('You','you')+'.',
+win:(n,a,b)=>n+' wins '+a+'–'+b+'.',winYou:(a,b)=>'You win '+a+'–'+b+'!',draw:'It’s a draw, 49–49.',tally:(w,l,d)=>'Won '+w+', lost '+l+', drawn '+d,hole:(n,i,k)=>`${n==='You'?'Your':n+'’s'} hole ${i}, ${k} seeds`,store_:(n,k)=>`${n==='You'?'Your':n+'’s'} store, ${k} seeds`,
+rules:[['In your store: extra move','You choose another hole.'],['In a hole with seeds: keep sowing','Pick up all the seeds in that hole and carry on. A single move can circle the board many times.'],['In an empty hole on your side: capture','Your last seed and all the seeds in the opposite hole go to your store. If the opposite hole is empty, your turn ends.'],['In an empty hole on the other side: turn over','Your opponent plays next. The game ends when every hole is empty, and the player with more seeds wins.']],
+cols:[['Choice of rules','In traditional Congklak, both players start at the same time. You can play that way or take turns from the start. Relay sowing can also be limited to your own side, which keeps turns shorter.'],['How the computer plays','The computer looks ahead with alpha-beta search: one move on Medium, four on Hard, and up to ten on Expert. On Easy, it often picks at random.'],['Nothing to install','The game is written in plain HTML, CSS, and JavaScript, with no libraries. Everything runs in your browser.']]}};
 const $=i=>document.getElementById(i),KEY='congklak-1';
 let S={lang:'id',mode:0,level:1,first:0,open:0,relay:0,speed:1,peek:false,snd:true,w:0,l:0,d:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
@@ -189,11 +200,11 @@ function place(){
 }
 const shown=Array(SZ).fill(-1);
 // Shells in a hole: a spiral that starts a new layer when it is full
-function shells(i,n){
+function shells(i,n,pop){
   const st=i===7||i===15,per=st?26:10,w=st&&tall.matches?200:100,h=st&&!tall.matches?200:100;let s='';
   for(let k=0;k<Math.min(n,st?98:42);k++){
     const j=k%per,L=k/per|0,a=j*2.4+i*1.3+L*.8,r=Math.sqrt((j+.4)/per)*(st?.35:.32),z=st?24:33;
-    s+=`<use href="#sh" x="${-z/2}" y="${-z*.35}" width="${z}" height="${z*.7}" transform="translate(${(w*(.5+r*Math.cos(a))).toFixed(1)} ${(h*(.5+r*Math.sin(a))-L*3).toFixed(1)}) rotate(${(k*67+i*31)%180})"/>`;
+    const last=pop&&k===n-1;s+=`${last?'<g class="pop">':''}<use href="#sh" x="${-z/2}" y="${-z*.35}" width="${z}" height="${z*.7}" transform="translate(${(w*(.5+r*Math.cos(a))).toFixed(1)} ${(h*(.5+r*Math.sin(a))-L*3).toFixed(1)}) rotate(${(k*67+i*31)%180})"/>${last?'</g>':''}`;
   }
   const v=pits[i].firstChild;v.setAttribute('viewBox',`0 0 ${w} ${h}`);v.innerHTML=s;
 }
@@ -201,20 +212,43 @@ function draw(){
   const b=G.b;
   pits.forEach((e,i)=>{
     const p=i>7?1:0,st=i===7||i===15,a=p?i-8:i,can=!st&&!!waiting&&waiting.p===p&&b[i]>0;
-    if(shown[i]!==b[i]){shells(i,b[i]);shown[i]=b[i];e.children[1].textContent=b[i]}
+    if(shown[i]!==b[i]){shells(i,b[i],b[i]===shown[i]+1&&!skip);shown[i]=b[i];e.children[1].textContent=b[i]}
     e.classList.toggle('can',can);e.classList.toggle('hint',i===hintAt);
     e.classList.toggle('at',hands[0]?.i===i);e.classList.toggle('at1',hands[1]?.i===i);
     if(!st)e.disabled=!can;
     e.setAttribute('aria-label',st?t().store_(name(p),b[i]):t().hole(name(p),a+1,b[i]));
-    e.querySelectorAll('.hand,.gain').forEach(x=>x.remove());
-    hands.forEach((h,q)=>{if(h&&h.i===i&&h.s)e.insertAdjacentHTML('beforeend',`<span class="hand p${q}">${h.s}</span>`)});
+    e.querySelectorAll('.gain').forEach(x=>x.remove());
     if(can&&S.peek){const c=b.slice(),x=sow(c,p,a,!!S.relay);e.insertAdjacentHTML('beforeend',`<span class="gain">+${c[STORE[p]]-b[STORE[p]]}${x?' ↻':''}</span>`)}
   });
+  const act=waiting?waiting.p:hands[0]&&hands[1]?-1:hands[0]?0:hands[1]?1:G.p;
+  $('t0').classList.toggle('on',act===0);$('t1').classList.toggle('on',act===1);
   $('msg').textContent=msg();$('n0').textContent=name(0);$('n1').textContent=name(1);
   $('tally').textContent=S.mode===0&&S.w+S.l+S.d?t().tally(S.w,S.l,S.d):'';
   $('hint').disabled=!waiting;$('undo').disabled=S.mode===2||hist.length<(waiting&&!G.open?2:1);$('skip').disabled=!busy;
 }
 function say(f){msg=f;draw()}
+
+// The hands that carry the seeds, one for each player
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+const hs=[0,1].map(p=>{const e=document.createElement('div');e.className='hand p'+p;e.hidden=true;e.innerHTML='<svg viewBox="0 0 64 52"></svg><span></span>';$('board').append(e);return e});
+const mid=i=>[pits[i].offsetLeft+pits[i].offsetWidth/2,pits[i].offsetTop+pits[i].offsetHeight/2];
+function carry(p){
+  const e=hs[p],h=hands[p];e.hidden=!h||!h.s||skip;if(e.hidden)return;
+  if(+e.dataset.n!==h.s){
+    const more=h.s>(+e.dataset.n||0);e.dataset.n=h.s;e.lastChild.textContent=h.s;let s='';
+    for(let k=Math.min(h.s,8)-1;k>=0;k--){const r=k?15:0,a=k*.9;s+=`<use href="#sh" x="-13" y="-9" width="26" height="18" transform="translate(${32+r*Math.cos(a)} ${30+r*.6*Math.sin(a)}) rotate(${k*67%180})"/>`}
+    e.firstChild.innerHTML=s;e.firstChild.classList.remove('grab');if(more){void e.offsetWidth;e.firstChild.classList.add('grab')}
+  }
+}
+// Moves a hand above hole i in d milliseconds
+function aim(p,i,d){const e=hs[p],[x,y]=mid(i);e.style.setProperty('--d',d+'ms');e.style.transform=`translate(${x}px,${y-pits[0].offsetHeight*.42}px)`}
+// Captured seeds slide into the store
+function fly(i,p){
+  if(skip||still.matches)return;
+  const c=[i,14-i].map(j=>{const e=document.createElement('div'),q=pits[j];e.className='fly';e.style.cssText=`width:${q.offsetWidth}px;height:${q.offsetHeight}px;transform:translate(${q.offsetLeft}px,${q.offsetTop}px)`;e.append(q.firstChild.cloneNode(true));$('board').append(e);q.firstChild.innerHTML='';q.children[1].textContent=0;shown[j]=-1;return e});
+  void $('board').offsetWidth;const[x,y]=mid(STORE[p]);
+  c.forEach(e=>{e.style.transform=`translate(${x-e.offsetWidth/2}px,${y-e.offsetHeight/2}px) scale(.8)`;setTimeout(()=>e.remove(),500)});
+}
 
 // Sound: a short knock for each seed
 let ac;
@@ -224,13 +258,16 @@ function knock(f=520,v=.05){
 }
 addEventListener('pointerdown',()=>{try{ac??=new AudioContext();ac.resume()}catch{}});
 
-const wait=async(id,f=1)=>{if(!skip)await new Promise(r=>setTimeout(r,[260,110,35][S.speed]*f));if(id!==run)throw STOP};
+// Time for one seed; long moves speed up gradually
+let sown=0;
+const step=()=>[340,160,60][S.speed]*Math.max(.4,1-Math.max(0,sown-14)/60);
+const wait=async(id,f=1)=>{if(!skip)await new Promise(r=>setTimeout(r,step()*f));if(id!==run)throw STOP};
 async function pick(p,id,text){
   if(!human(p)){
     say(()=>t().thinking(name(p)));await new Promise(r=>setTimeout(r,skip?0:350));if(id!==run)throw STOP;
     return think(G.b,p,S.level,!!S.relay);
   }
-  skip=false;busy=false;
+  skip=false;busy=false;[0,1].forEach(carry);
   const a=await new Promise(r=>{waiting={p,r};say(text)});
   if(id!==run)throw STOP;
   return a;
@@ -239,33 +276,36 @@ function choose(p,a){
   if(!waiting||waiting.p!==p||!G.b[(p?8:0)+a])return;
   const r=waiting.r;waiting=null;hintAt=-1;r(a);
 }
-function lift(p,a){const i=(p?8:0)+a;hands[p]={i,s:G.b[i],laps:0};G.b[i]=0}
+function lift(p,a){const i=(p?8:0)+a;hands[p]={i,s:G.b[i],laps:0};G.b[i]=0;aim(p,i,0);carry(p)}
 // Sows one seed; returns what happened to the last seed, or undefined while seeds remain.
 function drop(p){
   const h=hands[p],b=G.b;h.i=nextPos(h.i,p);b[h.i]++;h.s--;knock(h.i===STORE[p]?760:480);
-  if(h.s)return;
+  if(h.s){sown++;return}
   const e=landing(b,h.i,p,++h.laps,!!S.relay);
   if(e==='relay'){h.s=b[h.i];b[h.i]=0}
-  return e;
+  sown++;return e;
 }
+const reach=p=>{if(hands[p]&&!skip)aim(p,nextPos(hands[p].i,p),step()*.65)};
 async function move(p,a,id){
-  busy=true;lift(p,a);say(()=>t().sowing(name(p)));await wait(id,2);
+  busy=true;sown=0;lift(p,a);say(()=>t().sowing(name(p)));await wait(id,1.5);
   for(;;){
-    const e=drop(p);draw();await wait(id,e==='relay'?2.2:1);
+    reach(p);await wait(id,.7);
+    const e=drop(p);carry(p);draw();await wait(id,e==='relay'?1.4:.3);
     if(!e||e==='relay')continue;
-    if(e==='capture'){const k=capture(G.b,hands[p].i,p);knock(300,.12);say(()=>t().cap(name(p),k));await wait(id,8)}
-    if(e==='store'){say(()=>t().store(name(p)));await wait(id,4)}
+    if(e==='capture'){const i=hands[p].i,k=G.b[i]+G.b[14-i];say(()=>t().cap(name(p),k));await wait(id,1);knock(300,.12);fly(i,p);if(!skip)await new Promise(r=>setTimeout(r,500));if(id!==run)throw STOP;capture(G.b,i,p);draw();await pause(id,500)}
+    if(e==='store'){say(()=>t().store(name(p)));await pause(id,450)}
     hands[p]=null;G.again=e==='store';G.p=turn(G.b,p,G.again);G.again=G.again&&G.p===p;break;
   }
 }
+const pause=async(id,ms)=>{if(!skip)await new Promise(r=>setTimeout(r,ms));if(id!==run)throw STOP};
 // Simultaneous opening: both first turns run together, one seed per time step.
 async function opening(id){
   hist.push(snap());
   const c=[];for(const p of[0,1])c.push(await pick(p,id,()=>t().simPick(name(p))));
-  c.forEach((a,p)=>lift(p,a));busy=true;say(()=>t().both);await wait(id,2);
+  c.forEach((a,p)=>lift(p,a));busy=true;sown=0;say(()=>t().both);await wait(id,2);
   const end=[0,0];let k=0;
   while(!end[0]||!end[1]){
-    k++;
+    k++;sown=Math.min(sown,k);[0,1].forEach(reach);await wait(id,.7);
     for(const p of Math.random()<.5?[0,1]:[1,0]){
       if(end[p])continue;
       const e=drop(p);
@@ -273,18 +313,19 @@ async function opening(id){
         hands[p].s=0;
         if(!legal(G.b,p).length)end[p]=k;
         else{const a=await pick(p,id,()=>t().simAgain(name(p)));lift(p,a);busy=true;say(()=>t().both)}
-      }else if(e==='capture'){capture(G.b,hands[p].i,p);knock(300,.12);end[p]=k}
+      }else if(e==='capture'){fly(hands[p].i,p);capture(G.b,hands[p].i,p);knock(300,.12);end[p]=k}
       else if(e==='end')end[p]=k;
       if(end[p])hands[p]=null;
+      carry(p);
     }
-    draw();await wait(id,1.2);
+    draw();await wait(id,.4);
   }
   const q=end[0]===end[1]?+(Math.random()<.5):+(end[1]<end[0]);
   G.p=legal(G.b,q).length?q:legal(G.b,1-q).length?1-q:-1;G.open=0;G.again=false;
 }
 const snap=()=>({b:G.b.slice(),p:G.p,open:G.open,again:G.again,over:false});
 async function loop(){
-  const id=++run;waiting=null;hands=[null,null];hintAt=-1;skip=false;busy=false;
+  const id=++run;waiting=null;hands=[null,null];hintAt=-1;sown=0;hs.forEach(e=>{e.hidden=true;e.dataset.n=0});document.querySelectorAll('.fly').forEach(e=>e.remove());shown.fill(-1);skip=false;busy=false;
   try{
     if(G.open)await opening(id);
     while(G.p>=0){
@@ -301,7 +342,7 @@ async function loop(){
 }
 function fresh(){G={b:start(),p:S.open?0:S.first,open:S.open,again:false,over:false};hist=[];loop()}
 $('new').onclick=fresh;
-$('skip').onclick=()=>{skip=true};
+$('skip').onclick=()=>{skip=true;hs.forEach(e=>{e.hidden=true})};
 $('undo').onclick=()=>{
   if(waiting&&!G.open)hist.pop();
   const s=hist.pop();if(!s)return;
@@ -309,14 +350,19 @@ $('undo').onclick=()=>{
   G={...s,b:s.b.slice()};loop();
 };
 $('hint').onclick=()=>{if(waiting){const p=waiting.p;hintAt=(p?8:0)+best(G.b,p,8,!!S.relay,400);draw()}};
-addEventListener('keydown',e=>{if(/^[1-7]$/.test(e.key)&&waiting&&!/SELECT|INPUT/.test(e.target.tagName)&&!e.ctrlKey&&!e.metaKey&&!e.altKey)choose(waiting.p,e.key-1)});
+$('rulesBtn').onclick=()=>{$('how').showModal();$('how').scrollTop=0};
+$('close').onclick=()=>$('how').close();
+$('full').hidden=!document.fullscreenEnabled;
+$('full').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})};
+addEventListener('fullscreenchange',()=>{$('full').textContent=t().full[+!!document.fullscreenElement]});
+addEventListener('keydown',e=>{if(!$('how').open&&/^[1-7]$/.test(e.key)&&waiting&&!/SELECT|INPUT/.test(e.target.tagName)&&!e.ctrlKey&&!e.metaKey&&!e.altKey)choose(waiting.p,e.key-1)});
 
 // Settings: those that change the game start a new one
 const SET=[['mode','modes',1],['level','levels',0],['open','opens',1],['first','firsts',1],['relay','relays',1],['speed','speeds',0]];
 function text(){
   document.documentElement.lang=S.lang;
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t()[e.dataset.t]});
-  $('lang').textContent=S.lang==='id'?'English':'Bahasa Indonesia';
+  $('full').textContent=t().full[+!!document.fullscreenElement];$('lang').textContent=S.lang==='id'?'English':'Bahasa Indonesia';
   $('set').innerHTML=SET.map(([k,o])=>`<label>${t()[k]}<select id="s-${k}"${k==='level'&&S.mode===1||k==='first'&&S.open?' disabled':''}>${(k==='first'&&S.mode?t().firsts2:t()[o]).map((x,i)=>`<option value="${i}"${S[k]===i?' selected':''}>${x}</option>`).join('')}</select></label>`).join('');
   SET.forEach(([k,,re])=>{$('s-'+k).onchange=e=>{S[k]=+e.target.value;save();text();if(re)fresh();else draw();$('s-'+k).focus()}});
   $('rules').innerHTML=t().rules.map((r,i)=>`<div>${demo(i)}<h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('');
@@ -341,6 +387,7 @@ function demo(k){
 }
 $('lang').onclick=()=>{S.lang=S.lang==='id'?'en':'id';save();text();draw()};
 for(const k of['peek','snd']){$(k).checked=S[k];$(k).onchange=e=>{S[k]=e.target.checked;save();draw()}}
+new ResizeObserver(()=>{for(const p of[0,1])if(hands[p])aim(p,hands[p].i,0)}).observe($('board'));
 place();text();tall.addEventListener('change',()=>{place();draw()});
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>{const s=hist[hist.length-1];return G.over?null:{g:s||null}});
