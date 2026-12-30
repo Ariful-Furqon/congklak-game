@@ -72,17 +72,19 @@ button.pit.can:active{filter:brightness(1.3)}.store{aspect-ratio:auto;height:100
 .side{display:flex;justify-content:space-between;gap:12px;font-weight:800;padding:8px 6%}
 .side i{font-style:normal;display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}
 /* settings */
-#set{width:min(560px,100% - 24px);max-height:calc(100% - 24px);margin:auto;padding:22px;border:0;border-radius:28px;background:var(--panel);color:var(--ink);box-shadow:0 24px 60px #0008;overflow-y:auto;opacity:0;transform:translateY(16px) scale(.98);transition:opacity .25s,transform .25s,display .25s allow-discrete,overlay .25s allow-discrete}
-#set[open]{opacity:1;transform:none}@starting-style{#set[open]{opacity:0;transform:translateY(16px) scale(.98)}}
-#set::backdrop{background:#1c0208a6}
-#set h2{font-size:32px}
+.sheet{width:min(560px,100% - 24px);max-height:calc(100% - 24px);margin:auto;padding:22px;border:0;border-radius:28px;background:var(--panel);color:var(--ink);box-shadow:0 24px 60px #0008;overflow-y:auto;opacity:0;transform:translateY(16px) scale(.98);transition:opacity .25s,transform .25s,display .25s allow-discrete,overlay .25s allow-discrete}
+.sheet[open]{opacity:1;transform:none}@starting-style{.sheet[open]{opacity:0;transform:translateY(16px) scale(.98)}}
+.sheet::backdrop{background:#1c0208a6}
+.sheet h2{font-size:32px}.sheet h2:focus{outline:0}.head{display:flex;align-items:center;justify-content:space-between;gap:12px}#about h3{margin-top:18px}#about p{margin-top:4px}
 #set fieldset{border:0;margin:14px 0 0;padding:0}#set legend{padding:0 0 6px;font-weight:700;font-size:15px}
 .sw{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:46px;margin-top:14px;font-weight:700;cursor:pointer}
 .sw input{appearance:none;flex:none;width:58px;height:34px;margin:0;border-radius:99px;background:var(--well);box-shadow:0 2px 4px #0004 inset;cursor:pointer;transition:background .2s}
 .sw input::before{content:"";display:block;width:26px;height:26px;margin:4px;border-radius:50%;background:#fff6e2;box-shadow:0 2px 3px #0006;transition:transform .2s}
 .sw input:checked{background:var(--teal)}.sw input:checked::before{transform:translateX(24px)}
+#aid{min-height:22px;padding:5px 4px 0;font-size:14px;line-height:1.2}.sw.dim{opacity:.45}.sw.dim *{cursor:default}
+#dock button{position:relative}.num{position:absolute;top:-7px;right:-3px;min-width:25px;padding:1px 6px;border-radius:99px;background:#c22536;color:#fff;font:800 14px/1.5 Figtree,system-ui,sans-serif;text-align:center}
 #note{min-height:24px;margin-top:12px;font-size:15px}
-.end{display:flex;justify-content:flex-end;gap:12px;margin:8px 0 4px}
+.end{position:sticky;bottom:-22px;z-index:2;display:flex;justify-content:flex-end;gap:12px;margin:0 -22px -22px;padding:12px 22px 20px;background:var(--panel)}
 /* rules */
 main{min-height:100dvh;display:grid;align-items:center;padding-block:16px}
 main>.in{width:min(100%,max(700px,(100dvh - 330px)*3.55));max-width:none}
@@ -90,34 +92,60 @@ main>.in{width:min(100%,max(700px,(100dvh - 330px)*3.55));max-width:none}
 #how[open]{opacity:1}@starting-style{#how[open]{opacity:0}}
 #how::backdrop{background:none}
 .top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0 14px;background:var(--deep)}
-#how h2.fade{margin-top:52px}
+
 #rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:32px 48px;margin-top:28px}
 #rules svg{width:100%;height:auto;display:block;margin-bottom:12px}
 #how>div>p{max-width:62ch;margin-top:12px}
-#how .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px 40px;margin-top:20px}
+/* Phones: the whole game fits on the screen; names move into the stores */
+@media(max-width:640px),(max-height:520px){
+main{padding:8px max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px))}
+main>.in{width:100%}.sheet{padding:18px}.sheet h2{font-size:26px}#set fieldset{margin-top:10px}.seg label{min-height:42px;font-size:14px}.sw{margin-top:8px}#note{margin-top:4px}.end{margin:0 -18px -18px;bottom:-18px;padding:8px 18px 16px}
+header{flex-wrap:nowrap;gap:8px}header h1{flex:1;font-size:clamp(18px,5.8vw,27px)}header p,.side,header button span{display:none}
+header .row{flex-wrap:nowrap;gap:7px}header button{width:44px;min-height:44px;padding:0}
+#bar{min-height:44px;margin:4px 0}#msg{font-size:17px}
+.store::after{content:attr(data-n);position:absolute;z-index:2;padding:2px 9px;border-radius:99px;color:var(--on);font-size:14px;font-weight:800;line-height:1.35;white-space:nowrap}
+.store.on::after{background:#35d0c6;color:#06302f}.store.n.on::after{background:#ffd36b;color:#43101b}
+#dock{gap:8px;margin-top:14px}#dock button{flex:1 1 0;min-height:50px;padding:6px 8px;gap:7px;border-radius:16px;font-size:14px;line-height:1.1}
+}
 @media(max-width:640px){
-#board{grid-template-columns:1fr 34px 1fr;grid-template-rows:62px repeat(7,auto) 62px;max-width:330px;margin:auto;border-radius:90px;padding:18px 22px;gap:6px 12px}
-#board::before{border-radius:83px}
-#carve{grid-column:2;grid-row:2/9;height:auto;background-size:34px}
-.pit{max-width:clamp(44px,(100dvh - 520px)/7,62px);justify-self:center}.store{grid-column:1/4;grid-row:auto;max-width:none;width:100%}
-.pit.n b{top:auto;right:-13px}.pit.s b{bottom:auto;left:-13px}.pit.store b{inset:auto;top:50%}
-.side{padding:8px 0}.side [data-t]{display:none}main{align-items:start}main>.in{width:100%}header p{display:none}header .row{width:100%}#lang{margin-left:auto}header button{width:46px;padding:0}header button span{display:none}#dock{position:sticky;bottom:10px;z-index:7;gap:8px;margin-top:4px;padding:8px 8px 12px;border-radius:26px;background:var(--panel);box-shadow:0 8px 24px #0006}#dock button{flex:1 1 0;flex-direction:column;gap:3px;min-height:58px;padding:7px 4px;border-radius:18px;font-size:14px;line-height:1.1;text-align:center}}
-@media(prefers-reduced-motion:reduce){.hand,.fly,#how,#set,button,.sw input,.sw input::before{transition:none}}
-@media(prefers-reduced-motion:no-preference){#how[open] #rules>div,#how[open] .fade,#how[open] .cols{animation:up .6s ease-out backwards}#how[open] #rules>div:nth-child(1){animation-delay:.12s}#how[open] #rules>div:nth-child(2){animation-delay:.22s}#how[open] #rules>div:nth-child(3){animation-delay:.32s}#how[open] #rules>div:nth-child(4){animation-delay:.42s}#how[open] .fade,#how[open] .cols{animation-delay:.5s}@keyframes up{from{opacity:0;transform:translateY(22px)}}.pop{transform-box:fill-box;transform-origin:center;animation:pop .2s ease-out}@keyframes pop{from{transform:translateY(-16px) scale(1.35)}}.grab{animation:grab .25s ease-out}@keyframes grab{from{transform:scale(.55)}}.pit.hint{animation:p .7s 4 alternate}@keyframes p{to{outline-offset:7px}}}
+main{align-items:stretch}main>.in{display:flex;flex-direction:column;height:calc(100dvh - 26px);min-height:530px}
+#dock button{flex-direction:column;gap:3px;min-height:54px;padding:6px 2px;font-size:13px}#here{flex:none;flex-wrap:nowrap}.sheet h2{font-size:24px}#set h2{font-size:20px}#here{gap:8px}
+#board{flex:1 1 0;min-height:0;width:100%;max-width:460px;margin:0 auto;grid-template-columns:1fr 24px 1fr;grid-template-rows:minmax(38px,1fr) repeat(7,minmax(30px,1fr)) minmax(38px,1fr);gap:6px 10px;padding:14px 14px 20px;border-radius:44px;box-shadow:0 2px 0 #e8606a inset,0 -7px 0 #4d0a16 inset,0 8px 0 #00000030}
+#board::before{inset:6px 6px 12px;border-radius:38px}
+#carve{grid-column:2;grid-row:2/9;height:auto;background-size:24px}
+.pit{aspect-ratio:auto;height:100%;border-radius:99px}
+.pit.s svg{left:34px;width:calc(100% - 42px)}.pit.n svg{left:8px;width:calc(100% - 42px)}
+.pit.pit b{inset:auto;top:50%;transform:translateY(-50%)}.pit.s b{left:7px}.pit.n b{right:7px}
+.store{grid-column:1/4;grid-row:auto}
+.pit.store svg{left:112px;width:calc(100% - 172px)}.pit.store b{left:auto;right:10px;font-size:20px}
+.store::after{left:12px;top:50%;transform:translateY(-50%)}
+.gain{left:auto;right:10px;transform:translateY(-50%)}.pit.n .gain{right:auto;left:10px}
+}
+@media(max-width:340px){#full{display:none}}
+@media(max-height:520px) and (min-width:641px){
+main>.in{width:min(100%,max(560px,(100dvh - 176px)*3.75))}
+#bar{min-height:30px;margin:0 0 4px}
+#board{padding:16px 26px 20px;gap:6px 8px}#carve{height:18px}
+.store::after{left:50%;top:10%;transform:translateX(-50%);font-size:12px;padding:1px 6px;background:#43101bd9}
+#dock button{min-height:44px;flex:0 1 190px}
+}
+@media(prefers-reduced-motion:reduce){.hand,.fly,#how,.sheet,button,.sw input,.sw input::before{transition:none}}
+@media(prefers-reduced-motion:no-preference){#how[open] #rules>div{animation:up .6s ease-out backwards}#how[open] #rules>div:nth-child(1){animation-delay:.12s}#how[open] #rules>div:nth-child(2){animation-delay:.22s}#how[open] #rules>div:nth-child(3){animation-delay:.32s}#how[open] #rules>div:nth-child(4){animation-delay:.42s}@keyframes up{from{opacity:0;transform:translateY(22px)}}.pop{transform-box:fill-box;transform-origin:center;animation:pop .2s ease-out}@keyframes pop{from{transform:translateY(-16px) scale(1.35)}}.grab{animation:grab .25s ease-out}@keyframes grab{from{transform:scale(.55)}}.pit.hint{animation:p .7s 4 alternate}@keyframes p{to{outline-offset:7px}}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sh" viewBox="-10 -7 20 14" overflow="visible"><ellipse cx="1" cy="1.8" rx="9.6" ry="6.8" fill="#1c0208" opacity=".45"/><path d="M-9.6 0C-9.4-5-4-7 1.5-6.8 7-6.4 9.8-3 9.6 0 9.8 3 7 6.4 1.5 6.8-4 7-9.4 5-9.6 0" fill="#fffaf0"/><path d="M-9.2 2C-4 5 5 5 9.3 2 8.6 4.8 5.6 6.6 1.5 6.8-4 7-8.4 5-9.2 2" fill="#ecd3ae"/><path d="M-7.4.3Q0-1.6 7.6.3 0 2.2-7.4.3" fill="#7a3b2c"/><path d="M-6 .3Q0-.9 6.4.3" stroke="#fffaf0" stroke-width="3.6" stroke-dasharray=".7 1.3" fill="none"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3" transform="translate(0 -2)"/></symbol><symbol id="i-hint" viewBox="0 0 24 24"><path d="M9 18h6M10 21.5h4M8.5 15A6.5 6.5 0 1 1 15.500 15c-.6.6-.8 1.700-.8 3H9.300c0-1.300-.2-2.400-.8-3z"/></symbol><symbol id="i-skip" viewBox="0 0 24 24"><path d="m5 5 8 7-8 7zM13 5l7 7-7 7z"/></symbol><symbol id="i-new" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5"/></symbol><symbol id="i-how" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M9.200 9.300a2.900 2.900 0 1 1 4.200 2.600c-.9.5-1.400 1-1.400 2.100M12 17.300v.1"/></symbol><symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h2M12 17h8"/><circle cx="16" cy="7" r="2.700"/><circle cx="9" cy="17" r="2.700"/></symbol><symbol id="i-on" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12.500 19V5L7.500 9.500zM16 9a4.200 4.200 0 0 1 0 6M18.800 6.300a8 8 0 0 1 0 11.400"/></symbol><symbol id="i-off" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12.500 19V5L7.500 9.500zM16.500 9.500l5 5M21.500 9.500l-5 5"/></symbol><symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sh" viewBox="-10 -7 20 14" overflow="visible"><ellipse cx="1" cy="1.8" rx="9.6" ry="6.8" fill="#1c0208" opacity=".45"/><path d="M-9.6 0C-9.4-5-4-7 1.5-6.8 7-6.4 9.8-3 9.6 0 9.8 3 7 6.4 1.5 6.8-4 7-9.4 5-9.6 0" fill="#fffaf0"/><path d="M-9.2 2C-4 5 5 5 9.3 2 8.6 4.8 5.6 6.6 1.5 6.8-4 7-8.4 5-9.2 2" fill="#ecd3ae"/><path d="M-7.4.3Q0-1.6 7.6.3 0 2.2-7.4.3" fill="#7a3b2c"/><path d="M-6 .3Q0-.9 6.4.3" stroke="#fffaf0" stroke-width="3.6" stroke-dasharray=".7 1.3" fill="none"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3" transform="translate(0 -2)"/></symbol><symbol id="i-hint" viewBox="0 0 24 24"><path d="M9 18h6M10 21.5h4M8.5 15A6.5 6.5 0 1 1 15.500 15c-.6.6-.8 1.700-.8 3H9.300c0-1.300-.2-2.400-.8-3z"/></symbol><symbol id="i-skip" viewBox="0 0 24 24"><path d="m5 5 8 7-8 7zM13 5l7 7-7 7z"/></symbol><symbol id="i-new" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5"/></symbol><symbol id="i-how" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M9.200 9.300a2.900 2.900 0 1 1 4.200 2.600c-.9.5-1.400 1-1.400 2.100M12 17.300v.1"/></symbol><symbol id="i-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.2v.1"/></symbol><symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h2M12 17h8"/><circle cx="16" cy="7" r="2.700"/><circle cx="9" cy="17" r="2.700"/></symbol><symbol id="i-on" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12.500 19V5L7.500 9.500zM16 9a4.200 4.200 0 0 1 0 6M18.800 6.300a8 8 0 0 1 0 11.400"/></symbol><symbol id="i-off" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12.500 19V5L7.500 9.500zM16.500 9.500l5 5M21.500 9.500l-5 5"/></symbol><symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
 <main class="band"><div class="in">
-<header><h1>Congklak</h1><p data-t="lead"></p><div class="row"><button id="rulesBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-how"/></svg><span data-t="howH"></span></button><button id="setBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-set"/></svg><span data-t="setH"></span></button><button id="snd" type="button" class="round"><svg class="ic" aria-hidden="true"><use href="#i-on"/></svg></button><button id="full" type="button" class="round"><svg class="ic" aria-hidden="true"><use href="#i-full"/></svg></button><fieldset class="seg" id="lang" style="border:0;margin:0"></fieldset></div></header>
+<header><h1>Congklak</h1><p data-t="lead"></p><div class="row"><button id="rulesBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-how"/></svg><span data-t="howH"></span></button><button id="setBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-set"/></svg><span data-t="setH"></span></button><button id="aboutBtn" type="button" class="round"><svg class="ic" aria-hidden="true"><use href="#i-about"/></svg></button><button id="snd" type="button" class="round"><svg class="ic" aria-hidden="true"><use href="#i-on"/></svg></button><button id="full" type="button" class="round"><svg class="ic" aria-hidden="true"><use href="#i-full"/></svg></button><fieldset class="seg" id="lang" style="border:0;margin:0"></fieldset></div></header>
 <div id="bar"><div id="msg" role="status" aria-live="polite"></div></div>
 <div class="side"><span class="turn" id="t1"><i style="background:#ffd36b;border:2px solid #43101b"></i><span id="n1"></span></span><span id="tally" style="font-weight:600"></span></div>
 <div id="board"><div id="carve"></div></div>
 <div class="side"><span class="turn" id="t0"><i style="background:#35d0c6;border:2px solid #43101b"></i><span id="n0"></span></span><span data-t="keys" style="font-weight:600"></span></div>
-<div id="dock"><button id="undo" type="button"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg><span data-t="undo"></span></button><button id="hint" type="button"><svg class="ic" aria-hidden="true"><use href="#i-hint"/></svg><span data-t="hint"></span></button><button id="skip" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-skip"/></svg><span data-t="skip"></span></button><button id="new" type="button" class="main"><svg class="ic" aria-hidden="true"><use href="#i-new"/></svg><span id="newT"></span></button></div>
+<div id="dock"><button id="undo" type="button"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg><span data-t="undo"></span><i id="undoN" class="num"></i></button><button id="hint" type="button"><svg class="ic" aria-hidden="true"><use href="#i-hint"/></svg><span data-t="hint"></span><i id="hintN" class="num"></i></button><button id="skip" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-skip"/></svg><span data-t="skip"></span></button><button id="new" type="button" class="main"><svg class="ic" aria-hidden="true"><use href="#i-new"/></svg><span id="newT"></span></button></div>
 </div></main>
-<dialog id="set" aria-labelledby="setT"><h2 id="setT" data-t="setH"></h2><div id="opts"></div><label class="sw"><span data-t="peek"></span><input type="checkbox" id="peek"></label><p id="note" role="status"></p><div class="end"><button id="cancel" type="button" data-t="cancel"></button><button id="apply" type="button" class="main"></button></div></dialog>
-<dialog id="how" aria-labelledby="howT"><div class="in"><div class="top"><h2 id="howT" data-t="howH"></h2><button id="close" type="button"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg><span data-t="close"></span></button></div><p data-t="howP"></p><div id="rules"></div><h2 class="fade" data-t="madeH"></h2><div class="cols" id="cols"></div></div></dialog>
+<dialog id="set" class="sheet" aria-labelledby="setT"><div class="head"><h2 id="setT" data-t="setH" tabindex="-1" autofocus></h2><div id="here" class="row"></div></div><div id="opts"></div><label class="sw"><span data-t="peek"></span><input type="checkbox" id="peek"></label><p id="note" role="status"></p><div class="end"><button id="cancel" type="button" data-t="cancel"></button><button id="apply" type="button" class="main"></button></div></dialog>
+<dialog id="how" aria-labelledby="howT"><div class="in"><div class="top"><h2 id="howT" data-t="howH"></h2><button id="close" type="button"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg><span data-t="close"></span></button></div><p data-t="howP"></p><div id="rules"></div></div></dialog>
+<dialog id="about" class="sheet" aria-labelledby="aboutT"><h2 id="aboutT" data-t="madeH" tabindex="-1" autofocus></h2><div id="cols"></div><div class="end"><button id="aboutX" type="button" class="main" data-t="close"></button></div></dialog>
 <script>
 // Rules. Board: holes 0-6 and store 7 for player 0, holes 8-14 and store 15 for player 1; sowing goes up the index.
 const N=7,SZ=16,STORE=[7,15],TOTAL=98,CAP=200;
@@ -184,7 +212,7 @@ howH:'Cara bermain',close:'Tutup',setH:'Pengaturan',cancel:'Batal',apply:['Simpa
 madeH:'Tentang game ini',mode:'Lawan',level:'Tingkat kesulitan',first:'Giliran pertama',open:'Cara mulai',relay:'Lanjut menyebar',speed:'Kecepatan animasi',
 modes:['Komputer','Teman (satu layar)','Tonton komputer'],levels:['Mudah','Sedang','Sulit','Jagoan'],firsts:['Kamu','Komputer'],firsts2:['Pemain 1','Pemain 2'],opens:['Bergantian','Bersamaan (tradisional)'],relays:['Di semua lubang','Di sisi sendiri saja'],speeds:['Lambat','Sedang','Cepat'],
 you:'Kamu',cpu:'Komputer',p:i=>'Pemain '+(i+1),c:i=>'Komputer '+(i+1),
-turnYou:'Giliranmu. Pilih satu lubang.',turn:n=>'Giliran '+n+'. Pilih satu lubang.',again:n=>n+' jalan lagi. Pilih satu lubang.',simPick:n=>n+', pilih lubang pertama. Kedua pemain akan menyebar bersamaan.',simAgain:n=>n+' jalan lagi. Pilih lubang berikutnya.',thinking:n=>n+' sedang berpikir…',sowing:n=>n+' sedang menyebar biji.',both:'Kedua pemain sedang menyebar biji.',cap:(n,k)=>n+' menembak dan mendapat '+k+' biji.',store:n=>'Biji terakhir masuk lumbung. '+n+' jalan lagi.',
+turnYou:'Giliranmu.',turn:n=>'Giliran '+n+'.',again:n=>n+' jalan lagi.',tip:' Pilih satu lubang.',tried:'Coba lubang yang ditandai.',left:k=>'sisa '+k,aid:['5 saran langkah, urungkan sepuasnya','3 saran langkah, 3 kali urungkan','1 saran langkah, 2 kali urungkan, tanpa info perolehan','Tanpa saran, 1 kali urungkan, tanpa info perolehan'],simPick:n=>n+', pilih lubang pertama. Kedua pemain akan menyebar bersamaan.',simAgain:n=>n+' jalan lagi. Pilih lubang berikutnya.',thinking:n=>n+' sedang berpikir…',sowing:n=>n+' sedang menyebar biji.',both:'Kedua pemain sedang menyebar biji.',cap:(n,k)=>n+' menembak dan mendapat '+k+' biji.',store:n=>'Biji terakhir masuk lumbung. '+n+' jalan lagi.',
 win:(n,a,b)=>n+' menang '+a+'–'+b+'.',winYou:(a,b)=>'Kamu menang '+a+'–'+b+'!',draw:'Seri 49–49.',tally:(w,l,d)=>'Menang '+w+', kalah '+l+', seri '+d,hole:(n,i,k)=>`Lubang ${i} ${n==='Kamu'?'milikmu':'milik '+n}, ${k} biji`,store_:(n,k)=>`Lumbung ${n==='Kamu'?'milikmu':'milik '+n}, ${k} biji`,
 rules:[['Di lumbungmu: jalan lagi','Kamu boleh memilih satu lubang lagi.'],['Di lubang yang ada isinya: lanjut menyebar','Ambil semua biji di lubang itu, lalu teruskan menyebar. Sekali jalan, kamu bisa mengelilingi papan berkali-kali.'],['Di lubang kosong di sisimu: tembak','Biji terakhirmu dan semua biji di lubang seberangnya masuk ke lumbungmu. Kalau lubang seberangnya kosong, giliranmu selesai.'],['Di lubang kosong di sisi lawan: giliran selesai','Sekarang giliran lawan. Permainan berakhir saat semua lubang kosong, dan yang bijinya paling banyak menang.']],
 cols:[['Pilihan aturan','Dalam congklak tradisional, kedua pemain mulai bersamaan. Kamu bisa memilih cara itu atau bermain bergantian sejak awal. Lanjut menyebar juga bisa dibatasi di sisi sendiri supaya giliran tidak terlalu panjang.'],['Cara komputer bermain','Komputer menghitung langkah ke depan dengan pencarian alpha-beta: satu langkah di tingkat Sedang, empat di tingkat Sulit, dan sampai sepuluh di tingkat Jagoan. Di tingkat Mudah, komputer sering memilih secara acak.'],['Langsung main','Game ini dibuat dengan HTML, CSS, dan JavaScript tanpa library tambahan. Semuanya berjalan di browser, jadi tidak perlu memasang apa pun.']]},
@@ -193,7 +221,7 @@ howH:'How to play',close:'Close',setH:'Settings',cancel:'Cancel',apply:['Save','
 madeH:'About this game',mode:'Opponent',level:'Difficulty',first:'First turn',open:'Start',relay:'Relay sowing',speed:'Animation speed',
 modes:['Computer','Friend (same screen)','Watch the computer'],levels:['Easy','Medium','Hard','Expert'],firsts:['You','Computer'],firsts2:['Player 1','Player 2'],opens:['Take turns','Together (traditional)'],relays:['From any hole','Own side only'],speeds:['Slow','Medium','Fast'],
 you:'You',cpu:'Computer',p:i=>'Player '+(i+1),c:i=>'Computer '+(i+1),
-turnYou:'Your turn. Choose a hole.',turn:n=>n+'’s turn. Choose a hole.',again:n=>'Extra move for '+n.replace('You','you')+'. Choose a hole.',simPick:n=>n+', choose your first hole. Both players will sow at the same time.',simAgain:n=>'Extra move for '+n.replace('You','you')+'. Choose the next hole.',thinking:n=>n+' is thinking…',sowing:n=>n==='You'?'You are sowing.':n+' is sowing.',both:'Both players are sowing.',cap:(n,k)=>n+' captured '+k+' seeds.',store:n=>'Last seed in the store. Extra move for '+n.replace('You','you')+'.',
+turnYou:'Your turn.',tip:' Choose a hole.',tried:'Try the marked hole.',left:k=>k+' left',aid:['5 hints, unlimited undo','3 hints, 3 undos','1 hint, 2 undos, no earnings shown','No hints, 1 undo, no earnings shown'],turn:n=>n+'’s turn.',again:n=>'Extra move for '+n.replace('You','you')+'.',simPick:n=>n+', choose your first hole. Both players will sow at the same time.',simAgain:n=>'Extra move for '+n.replace('You','you')+'. Choose the next hole.',thinking:n=>n+' is thinking…',sowing:n=>n==='You'?'You are sowing.':n+' is sowing.',both:'Both players are sowing.',cap:(n,k)=>n+' captured '+k+' seeds.',store:n=>'Last seed in the store. Extra move for '+n.replace('You','you')+'.',
 win:(n,a,b)=>n+' wins '+a+'–'+b+'.',winYou:(a,b)=>'You win '+a+'–'+b+'!',draw:'It’s a draw, 49–49.',tally:(w,l,d)=>'Won '+w+', lost '+l+', drawn '+d,hole:(n,i,k)=>`${n==='You'?'Your':n+'’s'} hole ${i}, ${k} seeds`,store_:(n,k)=>`${n==='You'?'Your':n+'’s'} store, ${k} seeds`,
 rules:[['In your store: extra move','You choose another hole.'],['In a hole with seeds: keep sowing','Pick up all the seeds in that hole and carry on. A single move can circle the board many times.'],['In an empty hole on your side: capture','Your last seed and all the seeds in the opposite hole go to your store. If the opposite hole is empty, your turn ends.'],['In an empty hole on the other side: turn over','Your opponent plays next. The game ends when every hole is empty, and the player with more seeds wins.']],
 cols:[['Choice of rules','In traditional Congklak, both players start at the same time. You can play that way or take turns from the start. Relay sowing can also be limited to your own side, which keeps turns shorter.'],['How the computer plays','The computer looks ahead with alpha-beta search: one move on Medium, four on Hard, and up to ten on Expert. On Easy, it often picks at random.'],['Nothing to install','The game is written in plain HTML, CSS, and JavaScript, with no libraries. Everything runs in your browser.']]}};
@@ -204,6 +232,10 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 let G,hist=[],hands=[null,null],waiting=null,run=0,skip=false,busy=false,hintAt=-1,msg=()=>'';
 const t=()=>T[S.lang],name=p=>S.mode===0?(p?t().cpu:t().you):S.mode===1?t().p(p):t().c(p),human=p=>S.mode===1||(S.mode===0&&p===0);
 const STOP={};let sure=0;
+// Hints and undos per game at each level; against a friend there are no hints and undo is free
+const HINTS=[5,3,1,0],UNDOS=[Infinity,3,2,1];let used=0,undone=0;
+const undos=()=>S.mode?Infinity:Math.max(0,UNDOS[S.level]-undone);
+const quota=()=>S.mode?0:HINTS[S.level],peekable=(mode,level)=>mode>0||level<2;
 
 // Board elements
 const pits=[];
@@ -214,8 +246,9 @@ for(let i=0;i<SZ;i++){
   if(!st)e.onclick=()=>choose(p,p?i-8:i);
   $('board').append(e);pits.push(e);
 }
-const tall=matchMedia('(max-width:640px)');
+const tall=matchMedia('(max-width:640px)'),small=matchMedia('(max-width:640px),(max-height:520px)');
 function place(){
+  if(small.matches)$('here').append($('aboutBtn'),$('lang'));else{$('snd').before($('aboutBtn'));document.querySelector('header .row').append($('lang'))}
   pits.forEach((e,i)=>{const k=i<7?i:14-i;
     if(tall.matches){e.style.gridRow=i===7?9:i===15?1:k+2;e.style.gridColumn=i===7||i===15?'1/4':i<7?1:3}
     else{e.style.gridColumn=i===7?9:i===15?1:k+2;e.style.gridRow=i===7||i===15?'1/4':i<7?3:1}});
@@ -224,12 +257,15 @@ function place(){
 const shown=Array(SZ).fill(-1);
 // Shells in a hole: a spiral that starts a new layer when it is full
 function shells(i,n,pop){
-  const st=i===7||i===15,per=st?26:10,w=st&&tall.matches?200:100,h=st&&!tall.matches?200:100;let s='';
+  const st=i===7||i===15,v=pits[i].firstChild,flat=tall.matches,box=v.getBoundingClientRect();
+  // On phones the holes are wide, so the picture takes the width it has
+  const w=flat?Math.max(100,100*box.width/(box.height||1)):100,h=flat||!st?100:200;
+  const z=flat?(st?44:52):st?24:33,per=flat?(st?24:9):st?26:10,rx=flat?w/2-z*.55:w*(st?.35:.32),ry=h*(flat?.27:st?.35:.32);let s='';
   for(let k=0;k<Math.min(n,st?98:42);k++){
-    const j=k%per,L=k/per|0,a=j*2.4+i*1.3+L*.8,r=Math.sqrt((j+.4)/per)*(st?.35:.32),z=st?24:33;
-    const last=pop&&k===n-1;s+=`${last?'<g class="pop">':''}<use href="#sh" x="${-z/2}" y="${-z*.35}" width="${z}" height="${z*.7}" transform="translate(${(w*(.5+r*Math.cos(a))).toFixed(1)} ${(h*(.5+r*Math.sin(a))-L*3).toFixed(1)}) rotate(${(k*67+i*31)%180})"/>${last?'</g>':''}`;
+    const j=k%per,L=k/per|0,a=j*2.4+i*1.3+L*.8,q=Math.sqrt((j+.4)/per);
+    const last=pop&&k===n-1;s+=`${last?'<g class="pop">':''}<use href="#sh" x="${-z/2}" y="${-z*.35}" width="${z}" height="${z*.7}" transform="translate(${(w/2+q*rx*Math.cos(a)).toFixed(1)} ${(h/2+q*ry*Math.sin(a)-L*3).toFixed(1)}) rotate(${(k*67+i*31)%180})"/>${last?'</g>':''}`;
   }
-  const v=pits[i].firstChild;v.setAttribute('viewBox',`0 0 ${w} ${h}`);v.innerHTML=s;
+  v.setAttribute('viewBox',`0 0 ${w} ${h}`);v.innerHTML=s;
 }
 function draw(){
   const b=G.b;
@@ -241,13 +277,15 @@ function draw(){
     if(!st)e.disabled=!can;
     e.setAttribute('aria-label',st?t().store_(name(p),b[i]):t().hole(name(p),a+1,b[i]));
     e.querySelectorAll('.gain').forEach(x=>x.remove());
-    if(can&&S.peek){const c=b.slice(),x=sow(c,p,a,!!S.relay);e.insertAdjacentHTML('beforeend',`<span class="gain">+${c[STORE[p]]-b[STORE[p]]}${x?' ↻':''}</span>`)}
+    if(can&&S.peek&&peekable(S.mode,S.level)){const c=b.slice(),x=sow(c,p,a,!!S.relay);e.insertAdjacentHTML('beforeend',`<span class="gain">+${c[STORE[p]]-b[STORE[p]]}${x?' ↻':''}</span>`)}
   });
   const act=waiting?waiting.p:hands[0]&&hands[1]?-1:hands[0]?0:hands[1]?1:G.p;
+  [0,1].forEach(p=>{const e=pits[STORE[p]];e.dataset.n=name(p);e.classList.toggle('on',act===p)});
   $('t0').classList.toggle('on',act===0);$('t1').classList.toggle('on',act===1);
   $('msg').textContent=msg();$('n0').textContent=name(0);$('n1').textContent=name(1);
   $('tally').textContent=S.mode===0&&S.w+S.l+S.d?t().tally(S.w,S.l,S.d):'';
-  $('hint').disabled=!waiting;$('undo').disabled=S.mode===2||hist.length<(waiting&&!G.open?2:1);$('skip').disabled=!busy;$('skip').hidden=!busy;$('hint').hidden=busy;if(!sure)$('newT').textContent=t().new;
+  const left=Math.max(0,quota()-used);$('hint').disabled=!waiting||!left||hintAt>=0;$('hintN').textContent=left;$('hint').setAttribute('aria-label',t().hint+', '+t().left(left));const back=undos();$('undoN').hidden=back===Infinity;$('undoN').textContent=back;$('undo').setAttribute('aria-label',t().undo+(back===Infinity?'':', '+t().left(back)));
+  $('undo').disabled=S.mode===2||!back||hist.length<(waiting&&!G.open?2:1);$('skip').disabled=!busy;$('hint').hidden=busy||!quota();$('skip').hidden=!$('hint').hidden;if(!sure)$('newT').textContent=t().new;
 }
 function say(f){msg=f;draw()}
 
@@ -354,7 +392,7 @@ async function loop(){
     while(G.p>=0){
       const p=G.p,ag=G.again;
       if(human(p))hist.push(snap());
-      const a=await pick(p,id,()=>ag?t().again(name(p)):S.mode===0?t().turnYou:t().turn(name(p)));
+      const a=await pick(p,id,()=>hintAt>=0?t().tried:(ag?t().again(name(p)):S.mode===0?t().turnYou:t().turn(name(p)))+(hist.length<3?t().tip:''));
       await move(p,a,id);
     }
     const[x,y]=[G.b[7],G.b[15]];busy=false;skip=false;
@@ -363,7 +401,7 @@ async function loop(){
     say(()=>x===y?t().draw:x>y&&S.mode===0?t().winYou(x,y):t().win(name(x>y?0:1),Math.max(x,y),Math.min(x,y)));
   }catch(e){if(e!==STOP)throw e}
 }
-function fresh(){G={b:start(),p:S.open?0:S.first,open:S.open,again:false,over:false};hist=[];loop()}
+function fresh(){G={b:start(),p:S.open?0:S.first,open:S.open,again:false,over:false};hist=[];used=undone=0;loop()}
 // A game in progress needs a second click, so that it is not lost by accident
 const calm=()=>{clearTimeout(sure);sure=0;$('new').classList.remove('sure');$('newT').textContent=t().new};
 $('new').onclick=()=>{
@@ -372,12 +410,14 @@ $('new').onclick=()=>{
 };
 $('skip').onclick=()=>{skip=true;hs.forEach(e=>{e.hidden=true})};
 $('undo').onclick=()=>{
+  if(!undos())return;
   if(waiting&&!G.open)hist.pop();
   const s=hist.pop();if(!s)return;
+  undone++;
   if(G.over&&S.mode===0){S[G.b[7]>G.b[15]?'w':G.b[7]<G.b[15]?'l':'d']--;save()}
   G={...s,b:s.b.slice()};loop();
 };
-$('hint').onclick=()=>{if(waiting){const p=waiting.p;hintAt=(p?8:0)+best(G.b,p,8,!!S.relay,400);draw()}};
+$('hint').onclick=()=>{if(waiting&&hintAt<0&&used<quota()){used++;const p=waiting.p;hintAt=(p?8:0)+best(G.b,p,8,!!S.relay,400);draw()}};
 $('rulesBtn').onclick=()=>{$('how').showModal();$('how').scrollTop=0};
 $('close').onclick=()=>$('how').close();
 $('full').hidden=!document.fullscreenEnabled;
@@ -386,18 +426,24 @@ addEventListener('fullscreenchange',fullT);
 addEventListener('keydown',e=>{if(!document.querySelector('dialog[open]')&&/^[1-7]$/.test(e.key)&&waiting&&!e.ctrlKey&&!e.metaKey&&!e.altKey)choose(waiting.p,e.key-1)});
 
 // Settings are edited as a draft; those marked 1 start a new game
-const SET=[['mode','modes',1],['level','levels',0],['open','opens',1],['first','firsts',1],['relay','relays',1],['speed','speeds',0]];
+const SET=[['mode','modes',1],['level','levels',1],['open','opens',1],['first','firsts',1],['relay','relays',1],['speed','speeds',0]];
 let draft={};
 const seg=(k,list,v)=>list.map((x,i)=>`<label><input type="radio" name="${k}" id="${k}-${i}" value="${i}"${v===i?' checked':''}>${x}</label>`).join('');
 function options(){
-  $('opts').innerHTML=SET.map(([k,o])=>`<fieldset><legend>${t()[k]}</legend><fieldset class="seg" style="margin:0;padding:5px"${k==='level'&&draft.mode===1||k==='first'&&draft.open?' disabled':''}>${seg(k,k==='first'&&draft.mode?t().firsts2:t()[o],draft[k])}</fieldset></fieldset>`).join('');
+  $('opts').innerHTML=SET.map(([k,o])=>`<fieldset><legend>${t()[k]}</legend><fieldset class="seg" style="margin:0;padding:5px"${k==='level'&&draft.mode===1||k==='first'&&draft.open?' disabled':''}>${seg(k,k==='first'&&draft.mode?t().firsts2:t()[o],draft[k])}</fieldset>${k==='level'?'<p id="aid"></p>':''}</fieldset>`).join('');
   restart();
 }
-function restart(){const x=SET.some(([k,,re])=>re&&draft[k]!==S[k])&&!G.over&&hist.length>1;$('note').textContent=x?t().note:'';$('apply').textContent=t().apply[+x]}
+function restart(){
+  const ok=peekable(draft.mode,draft.level);$('peek').disabled=!ok;$('peek').closest('label').classList.toggle('dim',!ok);
+  $('aid').textContent=draft.mode?'':t().aid[draft.level];
+  const x=SET.some(([k,,re])=>re&&draft[k]!==S[k])&&!G.over&&hist.length>1;$('note').textContent=x?t().note:'';$('apply').textContent=t().apply[+x]}
 $('opts').onchange=e=>{const k=e.target.name;draft[k]=+e.target.value;if(k==='mode'||k==='open'){options();$(k+'-'+draft[k]).focus()}else restart()};
 $('setBtn').onclick=()=>{draft={...S};$('peek').checked=S.peek;options();$('set').showModal()};
 $('cancel').onclick=()=>$('set').close();
-$('set').onclick=e=>{if(e.target===$('set')){const b=$('set').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('set').close()}};
+$('aboutBtn').onclick=()=>$('about').showModal();
+$('aboutX').onclick=()=>$('about').close();
+// A click beside a panel closes it
+for(const d of[$('set'),$('about')])d.onclick=e=>{if(e.target!==d)return;const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()};
 $('apply').onclick=()=>{
   const re=SET.some(([k,,x])=>x&&draft[k]!==S[k]);
   for(const[k]of SET)S[k]=draft[k];
@@ -409,7 +455,7 @@ function fullT(){const x=t().full[+!!document.fullscreenElement];$('full').title
 function text(){
   document.documentElement.lang=S.lang;
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t()[e.dataset.t]});
-  for(const[b,k]of[['rulesBtn','howH'],['setBtn','setH']]){$(b).title=t()[k];$(b).setAttribute('aria-label',t()[k])}
+  for(const[b,k]of[['rulesBtn','howH'],['setBtn','setH'],['aboutBtn','madeH']]){$(b).title=t()[k];$(b).setAttribute('aria-label',t()[k])}
   $('lang').setAttribute('aria-label',S.lang==='id'?'Bahasa':'Language');
   $('lang').innerHTML=seg('lang',['ID','EN'],S.lang==='id'?0:1);
   sound();fullT();
@@ -434,10 +480,11 @@ function demo(k){
   return o+`<path d="${path}" fill="none" stroke="#5fe0d8" stroke-width="5" stroke-linecap="round" marker-end="url(#m${k})"/></svg>`;
 }
 $('lang').onchange=e=>{S.lang=e.target.value==='0'?'id':'en';save();text();draw();$('lang-'+e.target.value).focus()};
-place();text();tall.addEventListener('change',()=>{place();draw()});
+new ResizeObserver(()=>{if(!G)return;if(tall.matches){shown.fill(-1);draw()}for(const p of[0,1])if(hands[p])aim(p,hands[p].i,0)}).observe($('board'));
+place();text();for(const m of[tall,small])m.addEventListener('change',()=>{place();draw()});
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>{const s=hist[hist.length-1];return G.over?null:{g:s||null}});
-const boot=d=>{if(d?.g?.b?.length===SZ){G={...d.g,b:d.g.b.slice()};hist=[];loop()}else fresh()};
+hot?.snapshot?.(()=>{const s=hist[hist.length-1];return G.over?null:{g:s||null,used,undone}});
+const boot=d=>{if(d?.g?.b?.length===SZ){G={...d.g,b:d.g.b.slice()};hist=[];used=d.used|0;undone=d.undone|0;loop()}else fresh()};
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script>
